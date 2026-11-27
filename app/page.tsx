@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Local-first gardening tools",
-  description: "An open-source gardening assistant for homeowners of every caliber — three tiers, no cloud dependency.",
+  title: "Green Thumb — local-first gardening tools",
+  description: "Green Thumb: an open-source, evidence-bound gardening assistant for homeowners of every caliber — three tiers, no cloud dependency.",
 };
 
 const tiers = [
