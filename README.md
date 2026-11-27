@@ -12,8 +12,9 @@ Green Thumb is the web companion to [Open Garden OS](https://github.com/PCMedica
 
 | Thing | What it actually does |
 |---|---|
-| 🌤️ **Live weather** | Type a US ZIP (or lat/lon) → get real temperature in **°C *and* °F**, humidity, and rain forecast. Keyless APIs, no signup. |
-| 📈 **7-day field outlook** | A whole week of real daily forecast data → growing degree days, frost-risk flags and a rain-vs-need budget. You set the crop thresholds; the formulas are shown. |
+| 🌤️ **Live weather** | Any US ZIP with a state picker — real temperature in **°C *and* °F**, humidity, rain. Keyless APIs, no signup. |
+| 📈 **7-day field outlook** | Any US state: a week of real daily forecast data → growing degree days, frost-risk flags and a rain-vs-need budget. You set the crop thresholds; the formulas are shown. |
+| 🗺️ **50-state sources** | Every state links to its verified USDA NASS statistics page; only sourced figures (Texas) are reproduced. |
 | 💧 **Watering planner** | Enter soil moisture at 10/30 cm → get a plan that cites the exact sensor IDs behind it, marked `measured: false`. |
 | 📊 **Research** | Sourced USDA NASS 2025 Texas crop figures, 2026 wheat varieties, a clearly-labelled rotation proposal, and home-garden varieties from Texas A&M AgriLife. |
 | 🔌 **Hardware map** | Which sensor classes map to which data fields — and what we deliberately don't support yet. |

@@ -1,14 +1,17 @@
 "use client";
 
 import { useState } from "react";
-import { fromZipPayload } from "@/lib/agriculture";
+import { fromZipPayload, type ZipLocation } from "@/lib/agriculture";
+import { STATE_BY_CODE, STATE_CENTERS, STATES } from "@/lib/states";
 import {
   buildOutlook, DEFAULT_CROP, fromOpenMeteoDaily, outlookApiUrl,
   type CropThresholds, type FieldOutlook,
 } from "@/lib/outlook";
 
 export default function OutlookTool() {
+  const [stateCode, setStateCode] = useState("TX");
   const [zip, setZip] = useState("78701");
+  const [useZip, setUseZip] = useState(true);
   const [crop, setCrop] = useState<CropThresholds>(DEFAULT_CROP);
   const [state, setState] = useState<"idle" | "loading" | "ready" | "error">("idle");
   const [error, setError] = useState("");
@@ -18,14 +21,30 @@ export default function OutlookTool() {
   async function load() {
     setState("loading"); setError(""); setResult(null); setWhere("");
     try {
-      const zr = await fetch(`https://api.zippopotam.us/us/${encodeURIComponent(zip.trim())}`);
-      if (!zr.ok) throw new Error(zr.status === 404 ? "ZIP not found" : `ZIP lookup failed (${zr.status})`);
-      const loc = fromZipPayload(await zr.json());
-      setWhere(`${loc.place}, ${loc.state} ${loc.zip}`);
+      let loc: ZipLocation;
+      if (useZip) {
+        const zr = await fetch(`https://api.zippopotam.us/us/${encodeURIComponent(zip.trim())}`);
+        if (!zr.ok) throw new Error(zr.status === 404 ? "ZIP not found" : `ZIP lookup failed (${zr.status})`);
+        loc = fromZipPayload(await zr.json());
+        const expected = STATE_BY_CODE[stateCode];
+        if (loc.state !== stateCode) {
+          throw new Error(`ZIP ${loc.zip} is in ${loc.state}, not ${expected.name}. Pick the matching state.`);
+        }
+        setWhere(`${loc.place}, ${loc.state} ${loc.zip}`);
+      } else {
+        const center = STATE_CENTERS[stateCode];
+        const info = STATE_BY_CODE[stateCode];
+        if (!center || !info) throw new Error("unknown state");
+        loc = {
+          zip: "", place: `${info.name} (map center)`, state: stateCode,
+          latitude: center.latitude, longitude: center.longitude,
+        };
+        setWhere(`${info.name} — approximate map center, not a farm location`);
+      }
       const wr = await fetch(outlookApiUrl(loc));
       if (!wr.ok) throw new Error(`weather fetch failed (${wr.status})`);
       const days = fromOpenMeteoDaily(await wr.json());
-      setResult(buildOutlook(days, crop, loc));
+      setResult(buildOutlook(days, crop, useZip ? loc : null));
       setState("ready");
     } catch (e) {
       setError(e instanceof Error ? e.message : "Unknown error");
@@ -49,9 +68,24 @@ export default function OutlookTool() {
 
       <div className="mt-4 grid gap-3 md:grid-cols-2">
         <label className="text-sm">
-          <span className="block text-[#aabac3]">ZIP code (US)</span>
-          <input className="mt-1 w-full rounded bg-[#0d131c] border border-white/15 p-2" value={zip}
-            onChange={(e) => setZip(e.target.value)} inputMode="numeric" maxLength={5} />
+          <span className="block text-[#aabac3]">State — all 50 supported</span>
+          <select className="mt-1 w-full rounded bg-[#0d131c] border border-white/15 p-2"
+            value={stateCode} onChange={(e) => setStateCode(e.target.value)}>
+            {STATES.map((st) => <option key={st.code} value={st.code}>{st.name}</option>)}
+          </select>
+        </label>
+        <label className="text-sm">
+          <span className="block text-[#aabac3]">Location mode</span>
+          <select className="mt-1 w-full rounded bg-[#0d131c] border border-white/15 p-2"
+            value={useZip ? "zip" : "center"} onChange={(e) => setUseZip(e.target.value === "zip")}>
+            <option value="zip">Exact ZIP code</option>
+            <option value="center">State map center (approximate)</option>
+          </select>
+        </label>
+        <label className="text-sm">
+          <span className="block text-[#aabac3]">ZIP code (US) {!useZip && "— ignored in map-center mode"}</span>
+          <input className="mt-1 w-full rounded bg-[#0d131c] border border-white/15 p-2 disabled:opacity-40" value={zip}
+            onChange={(e) => setZip(e.target.value)} inputMode="numeric" maxLength={5} disabled={!useZip} />
         </label>
         <label className="text-sm">
           <span className="block text-[#aabac3]">Crop label</span>

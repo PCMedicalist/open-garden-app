@@ -34,6 +34,9 @@ export default function ResearchPage() {
       <p className="mt-3 max-w-2xl text-sm text-[#aabac3]">
         Cited facts about what growers reported — not recommendations, not our results. Verify locally before any planting decision.
       </p>
+      <p className="mt-3 text-sm">
+        <a href="/research/states" className="text-[#22e0a1] underline">All 50 states → USDA NASS sources ↗</a>
+      </p>
 
       <section className="mt-10">
         <h2 className="text-2xl font-bold">Texas planting intentions · 2025</h2>

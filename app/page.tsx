@@ -75,7 +75,7 @@ export default function Home() {
           {[
             { href: "/tools", t: "Tools", d: "Live weather lookup and the watering planner." },
             { href: "/outlook", t: "7-day outlook", d: "GDD, frost flags and a rain-vs-need budget from real forecast days." },
-            { href: "/research", t: "Research", d: "Sourced Texas 2025–26 data, rotation proposal, home varieties." },
+            { href: "/research", t: "Research", d: "Texas 2025–26 data + an all-50-state source picker." },
             { href: "/hardware", t: "Hardware", d: "Compatible sensor classes mapped to the data contracts." },
             { href: "/docs", t: "Docs", d: "Architecture, privacy, quick start and contribution rules." },
           ].map((x) => (
