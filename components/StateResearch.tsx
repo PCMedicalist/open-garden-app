@@ -45,9 +45,19 @@ export default function StateResearch() {
             Specific sourced figures are reproduced in the Texas section below — 2025 planting intentions and 2026 wheat varieties.
           </p>
         ) : (
+          <>
           <p className="mt-2 text-sm text-[#aabac3]">
             No state-specific figures are reproduced here. Follow the official source above for current data — we will not publish numbers we have not checked.
           </p>
+          <div className="mt-3 text-sm text-[#e6edf7]/80">
+            <span className="font-semibold">What to check on the official page:</span>
+            <ul className="mt-1 list-disc space-y-1 pl-5">
+              <li>State planting intentions and final acreage (NASS Prospective Plantings / Crop Production)</li>
+              <li>County-level yields and crop progress — useful for local variety and rotation decisions</li>
+              <li>Your state&apos;s top field crops and vegetables, then confirm with your local land-grant extension office</li>
+            </ul>
+          </div>
+          </>
         )}
       </div>
       <p className="mt-3 text-xs text-[#aabac3]/80">{filtered.length} of {STATES.length} states shown.</p>

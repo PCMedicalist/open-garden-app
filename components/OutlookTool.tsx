@@ -144,7 +144,9 @@ export default function OutlookTool() {
           <p className="mt-3 text-xs text-[#aabac3]/80">
             GDD = max(0, min(ceiling − base, ((Tmax + Tmin)/2) − base)). Deficit = max(0, your mm/day − forecast rain).
             Both are transparent heuristics over real forecast values — this is NOT agronomic advice, evapotranspiration, or a planting recommendation.
-            Sources: Open-Meteo daily forecast; ZIP resolved via zippopotam.us.
+            Sources: Open-Meteo daily forecast; ZIP resolved via zippopotam.us. The GDD and budget
+            formulas are shown above rather than attributed to an external guide — no extension-service
+            citation was verified for them, so none is claimed. Thresholds are yours to set.
           </p>
         </div>
       )}
