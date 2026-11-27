@@ -19,6 +19,13 @@ python3 -m garden_os.demo`}
       <p className="mt-3 text-sm text-[#4d6b52]">
         The demo prints a real baseline plan from a synthetic fixture. No hardware, no account, no network.
       </p>
+      <p className="mt-4 rounded-lg bg-[#fff6e4] p-3 text-sm text-[#a35b12]">
+        <strong>No API key is required.</strong> The web app fetches weather from Open-Meteo and resolves postal
+        codes through zippopotam.us — both are public and keyless, and there is no data API key to configure.
+        A <code>.env.example</code> file documents this explicitly. If an optional keyed integration is ever
+        added, only a value safe to expose in the browser may use the <code>NEXT_PUBLIC_</code> prefix;
+        server-side secrets never do.
+      </p>
 
       <section className="mt-10 grid gap-4 md:grid-cols-2">
         <article className="card">

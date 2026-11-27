@@ -33,13 +33,18 @@ npm ci
 npm run dev
 ```
 
-Open **http://localhost:3000** (the dev server address), type a ZIP, hit *Fetch live weather*. That's the whole onboarding.
+Open **http://localhost:3000** (the dev server address), type a postal code, hit *Fetch live weather*. That's the whole onboarding.
+
+**No API key or `.env` file is needed.** Weather comes from Open-Meteo and postal codes from
+zippopotam.us — both are public and keyless. See [`.env.example`](.env.example) for the explicit
+statement and the only safe pattern to use *if* a keyed integration is ever added. Never place a
+server-side secret in a `NEXT_PUBLIC_` variable: it would be shipped to every browser.
 
 Before opening a PR, run the full gate:
 
 ```bash
 npm run typecheck   # zero errors
-npm test            # 14 tests, offline
+npm test            # all tests, offline
 npm run build       # must say "Compiled successfully"
 ```
 
