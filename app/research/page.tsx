@@ -90,6 +90,26 @@ export default function ResearchPage() {
       </section>
 
       <section className="mt-12 card">
+        <h2 className="text-2xl font-bold">Almanacs · cited, not copied</h2>
+        <p className="mt-2 text-sm text-[#e6edf7]/80">
+          Two <strong>distinct</strong> publications are widely used reference material for long-range weather and
+          planting dates — <a href="https://www.farmersalmanac.com/" target="_blank" rel="noopener noreferrer">Farmers&apos; Almanac ↗</a>{" "}
+          (Almanac Publishing Co.) and{" "}
+          <a href="https://www.almanac.com/" target="_blank" rel="noopener noreferrer">The Old Farmer&apos;s Almanac ↗</a>{" "}
+          (Yankee Publishing Inc., <a href="https://www.almanac.com/gardening/planting-calendar" target="_blank" rel="noopener noreferrer">2026 Planting Calendar by ZIP code ↗</a>).
+          Neither exposes a public JSON API (both <code>/api</code> paths return 404), and site terms restrict copying or
+          redistributing their content — so we <strong>link and cite, never scrape</strong>.
+        </p>
+        <p className="mt-3 text-sm text-[#aabac3]">
+          You can enter your own frost-free dates from a source you consulted into the core library&apos;s
+          <code> SeasonalContext</code>; it records the citation and reports informational status only.
+          No source we checked publishes an independently verified accuracy metric for long-range predictions, so we
+          describe these as widely used references — not &ldquo;highly accurate&rdquo; in a measured sense. Validate planting dates
+          with your local Extension office. <span className="badge">Reference only</span>
+        </p>
+      </section>
+
+      <section className="mt-12 card">
         <h2 className="text-2xl font-bold">Open Garden OS</h2>
         <p className="mt-2 text-sm text-[#e6edf7]/80">
           The three-tier open-source homeowner project this app supports — Seed (phone only), Sprout (sensors +
