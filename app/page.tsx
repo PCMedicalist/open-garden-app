@@ -31,7 +31,7 @@ export default function Home() {
         <p className="label">🌱 Local-first · Evidence-bound</p>
         <h1 className="mt-4 text-4xl md:text-5xl font-bold">Gardening tools that stay on your machine.</h1>
         <p className="mt-4 max-w-2xl text-[#e6edf7]/85">
-          Open Garden OS turns sensor readings, weather and camera notes into honest plans. Every suggestion cites
+          Green Thumb (built on Open Garden OS) turns sensor readings, weather and camera notes into honest plans. Every suggestion cites
           real inputs. Nothing here waters a plant for you, gives agronomic advice, or phones home.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">

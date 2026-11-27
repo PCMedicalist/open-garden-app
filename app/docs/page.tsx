@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Docs & quick start",
-  description: "Quick start, architecture, privacy rules and contributing guidance for Open Garden OS.",
+  description: "Quick start, architecture, privacy rules and contributing guidance for Green Thumb and Open Garden OS.",
 };
 
 export default function DocsPage() {
@@ -63,7 +63,7 @@ python3 -m garden_os.demo`}
       </section>
 
       <section className="mt-12 card">
-        <h2 className="text-xl font-semibold">This web app</h2>
+        <h2 className="text-xl font-semibold">Green Thumb · this web app</h2>
         <p className="mt-2 text-sm text-[#e6edf7]/80">
           Built with Next.js 14 + TypeScript. Vercel auto-deploys when the GitHub repo is updated. All tool logic
           runs client-side; the app stores nothing about your garden.

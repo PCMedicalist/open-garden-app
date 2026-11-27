@@ -1,6 +1,6 @@
-# Open Garden App
+# Green Thumb
 
-The web companion to [Open Garden OS](https://github.com/PCMedicalist/open-garden-os) — local-first gardening tools that run in your browser and keep your data on your machine.
+Green Thumb is the web companion to [Open Garden OS](https://github.com/PCMedicalist/open-garden-os) — local-first gardening tools that run in your browser and keep your data on your machine. (Repository URL stays `open-garden-app` for stable links.)
 
 ## What it does
 
