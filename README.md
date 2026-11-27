@@ -4,7 +4,7 @@ Green Thumb is the web companion to [Open Garden OS](https://github.com/PCMedica
 
 ## What it does
 
-- **Live weather lookup** with keyless Open-Meteo (no account, no API key).
+- **Live weather lookup** by US ZIP code (keyless zippopotam.us geocoding) or lat/lon, with keyless Open-Meteo weather. Temperature shows in both °C and °F.
 - **Watering planner** using the same evidence-bound logic as the Python library: every plan cites real sensor IDs and is marked `measured: false`.
 - **Research pages** with sourced USDA NASS 2025 Texas planting figures, 2026 wheat varieties, a clearly-labelled rotation proposal, and home-garden varieties from Texas A&M AgriLife.
 - **Hardware guide** mapping sensor classes to the exact data contracts.

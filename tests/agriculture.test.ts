@@ -1,7 +1,8 @@
 import { test } from "node:test";
 import * as assert from "node:assert/strict";
 import {
-  DEFAULT_POLICY, averageMoisture, fromOpenMeteo, planWatering, validateWeather,
+  DEFAULT_POLICY, averageMoisture, formatTemperature, fromOpenMeteo, fromZipPayload,
+  planWatering, toFahrenheit, validateWeather,
   type SoilReading, type WeatherInput,
 } from "../lib/agriculture";
 
@@ -74,4 +75,31 @@ test("policy bounds are respected", () => {
   const plan = planWatering(weather, soil, tiny);
   assert.ok(plan.durationMin <= 2);
   assert.ok(plan.volumeL <= 2 * tiny.maxLitersPerMin);
+});
+
+test("Fahrenheit conversion matches known anchors", () => {
+  assert.equal(toFahrenheit(0), 32);
+  assert.equal(toFahrenheit(100), 212);
+  assert.equal(toFahrenheit(-40), -40);
+  assert.equal(toFahrenheit(3.4), 38.1);
+});
+
+test("temperature display shows both scales", () => {
+  assert.equal(formatTemperature(3.4), "3.4°C / 38.1°F");
+});
+
+test("ZIP payload maps to location", () => {
+  const z = fromZipPayload({
+    "post code": "78701",
+    places: [{ "place name": "Austin", "state abbreviation": "TX", latitude: "30.2713", longitude: "-97.7426" }],
+  });
+  assert.equal(z.zip, "78701");
+  assert.equal(z.place, "Austin");
+  assert.equal(z.state, "TX");
+  assert.equal(z.latitude, 30.2713);
+});
+
+test("malformed ZIP payload fails loudly", () => {
+  assert.throws(() => fromZipPayload({ places: [] }), /valid coordinates/);
+  assert.throws(() => fromZipPayload({ places: [{ latitude: "999", longitude: "0" }] }), /valid coordinates/);
 });

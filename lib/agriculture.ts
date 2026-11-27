@@ -112,3 +112,44 @@ export function fromOpenMeteo(payload: unknown): WeatherInput {
     rainfallForecastMm: rain,
   };
 }
+
+/** Celsius -> Fahrenheit, rounded to one decimal. */
+export function toFahrenheit(celsius: number): number {
+  if (!Number.isFinite(celsius)) throw new Error("temperature must be finite");
+  return Math.round((celsius * 9) / 5 * 10 + 320) / 10;
+}
+
+/** Display both scales together, never silently swapping one for the other. */
+export function formatTemperature(celsius: number): string {
+  return `${celsius.toFixed(1)}°C / ${toFahrenheit(celsius).toFixed(1)}°F`;
+}
+
+export type ZipLocation = {
+  zip: string;
+  place: string;
+  state: string;
+  latitude: number;
+  longitude: number;
+};
+
+/** Keyless zippopotam.us payload -> coordinates. Fails loudly on bad data. */
+export function fromZipPayload(payload: unknown): ZipLocation {
+  if (!payload || typeof payload !== "object") throw new Error("invalid ZIP payload");
+  const p = payload as {
+    "post code"?: string;
+    places?: Array<{ "place name"?: string; "state abbreviation"?: string; latitude?: string; longitude?: string }>;
+  };
+  const place = p.places?.[0];
+  const lat = place ? Number(place.latitude) : NaN;
+  const lon = place ? Number(place.longitude) : NaN;
+  if (!place || !Number.isFinite(lat) || !Number.isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180) {
+    throw new Error("ZIP payload missing valid coordinates");
+  }
+  return {
+    zip: String(p["post code"] ?? ""),
+    place: String(place["place name"] ?? ""),
+    state: String(place["state abbreviation"] ?? ""),
+    latitude: lat,
+    longitude: lon,
+  };
+}

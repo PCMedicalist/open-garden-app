@@ -1,16 +1,20 @@
 "use client";
 
 import { useState } from "react";
-import { fromOpenMeteo, planWatering, type SoilReading, type WeatherInput } from "@/lib/agriculture";
+import {
+  fromOpenMeteo, fromZipPayload, formatTemperature, planWatering,
+  type SoilReading, type WeatherInput,
+} from "@/lib/agriculture";
 
-const DEFAULT_LAT = "30.2672";
-const DEFAULT_LON = "-97.7431";
+const DEFAULT_ZIP = "78701";
 
 type LoadState = "idle" | "loading" | "ready" | "error";
 
 export function WeatherPlanner() {
-  const [lat, setLat] = useState(DEFAULT_LAT);
-  const [lon, setLon] = useState(DEFAULT_LON);
+  const [zip, setZip] = useState(DEFAULT_ZIP);
+  const [lat, setLat] = useState("");
+  const [lon, setLon] = useState("");
+  const [where, setWhere] = useState("");
   const [state, setState] = useState<LoadState>("idle");
   const [weather, setWeather] = useState<WeatherInput | null>(null);
   const [error, setError] = useState("");
@@ -21,10 +25,25 @@ export function WeatherPlanner() {
     setState("loading");
     setError("");
     setPlan(null);
+    setWhere("");
     try {
+      let latitude = lat.trim();
+      let longitude = lon.trim();
+      if (zip.trim()) {
+        if (!/^\d{5}$/.test(zip.trim())) throw new Error("ZIP must be exactly 5 digits");
+        const res = await fetch(`https://api.zippopotam.us/us/${zip.trim()}`);
+        if (res.status === 404) throw new Error(`ZIP ${zip.trim()} not found`);
+        if (!res.ok) throw new Error(`ZIP lookup returned ${res.status}`);
+        const loc = fromZipPayload(await res.json());
+        latitude = String(loc.latitude);
+        longitude = String(loc.longitude);
+        setWhere(`${loc.place}, ${loc.state} ${loc.zip}`);
+      } else if (!latitude || !longitude) {
+        throw new Error("enter a ZIP code, or both latitude and longitude");
+      }
       const params = new URLSearchParams({
-        latitude: lat,
-        longitude: lon,
+        latitude,
+        longitude,
         current: "temperature_2m,relative_humidity_2m",
         daily: "precipitation_sum",
         forecast_days: "1",
@@ -63,36 +82,54 @@ export function WeatherPlanner() {
       <div className="card">
         <h2 className="text-xl font-semibold text-[#00cfff]">1 · Live weather</h2>
         <p className="mt-2 text-sm text-[#aabac3]">
-          Keyless Open-Meteo data. Your coordinates go to the provider — round them if privacy matters.
+          Enter a 5-digit US ZIP, or fall back to latitude/longitude. Keyless services: zippopotam.us for ZIP lookup,
+          Open-Meteo for weather. Coordinates go to those providers — no sensor data is sent.
         </p>
         <div className="mt-4 grid grid-cols-2 gap-3">
           <label className="text-sm">
-            Latitude
-            <input className="mt-1 w-full rounded bg-[#121821] border border-white/15 px-3 py-2" value={lat} onChange={(e) => setLat(e.target.value)} inputMode="decimal" />
+            ZIP code (US)
+            <input className="mt-1 w-full rounded bg-[#121821] border border-white/15 px-3 py-2" value={zip} onChange={(e) => setZip(e.target.value)} inputMode="numeric" maxLength={5} placeholder="78701" />
           </label>
           <label className="text-sm">
-            Longitude
-            <input className="mt-1 w-full rounded bg-[#121821] border border-white/15 px-3 py-2" value={lon} onChange={(e) => setLon(e.target.value)} inputMode="decimal" />
+            Temperature unit
+            <span className="mt-1 block w-full rounded bg-[#121821] border border-white/15 px-3 py-2 text-[#aabac3]">°C and °F shown</span>
           </label>
         </div>
+        <details className="mt-3 text-sm">
+          <summary className="cursor-pointer text-[#12b5ff]">Use latitude / longitude instead</summary>
+          <div className="mt-3 grid grid-cols-2 gap-3">
+            <label className="text-sm">
+              Latitude
+              <input className="mt-1 w-full rounded bg-[#121821] border border-white/15 px-3 py-2" value={lat} onChange={(e) => setLat(e.target.value)} inputMode="decimal" placeholder="30.2672" />
+            </label>
+            <label className="text-sm">
+              Longitude
+              <input className="mt-1 w-full rounded bg-[#121821] border border-white/15 px-3 py-2" value={lon} onChange={(e) => setLon(e.target.value)} inputMode="decimal" placeholder="-97.7431" />
+            </label>
+          </div>
+        </details>
+        <p className="mt-2 text-xs text-[#aabac3]">Leave ZIP empty to use the coordinates above. If both are given, ZIP wins.</p>
         <button onClick={load} disabled={state === "loading"} className="mt-4 rounded-md bg-[#00cfff] px-5 py-2 font-semibold text-[#05070b] disabled:opacity-50">
           {state === "loading" ? "Loading…" : "Fetch live weather"}
         </button>
         {state === "ready" && weather && (
-          <dl className="mt-4 grid grid-cols-3 gap-3 text-sm">
-            <div className="rounded border border-white/10 p-3">
-              <dt className="text-[#aabac3] text-xs">Temp</dt>
-              <dd className="text-lg font-bold text-[#00cfff]">{weather.temperatureC}°C</dd>
-            </div>
-            <div className="rounded border border-white/10 p-3">
-              <dt className="text-[#aabac3] text-xs">Humidity</dt>
-              <dd className="text-lg font-bold text-[#00cfff]">{weather.humidityPct}%</dd>
-            </div>
-            <div className="rounded border border-white/10 p-3">
-              <dt className="text-[#aabac3] text-xs">Rain forecast</dt>
-              <dd className="text-lg font-bold text-[#00cfff]">{weather.rainfallForecastMm} mm</dd>
-            </div>
-          </dl>
+          <div>
+            {where && <p className="mt-3 text-sm text-[#22e0a1]">📍 {where}</p>}
+            <dl className="mt-3 grid grid-cols-3 gap-3 text-sm">
+              <div className="rounded border border-white/10 p-3">
+                <dt className="text-[#aabac3] text-xs">Temperature</dt>
+                <dd className="text-base font-bold text-[#00cfff]">{formatTemperature(weather.temperatureC)}</dd>
+              </div>
+              <div className="rounded border border-white/10 p-3">
+                <dt className="text-[#aabac3] text-xs">Humidity</dt>
+                <dd className="text-lg font-bold text-[#00cfff]">{weather.humidityPct}%</dd>
+              </div>
+              <div className="rounded border border-white/10 p-3">
+                <dt className="text-[#aabac3] text-xs">Rain forecast</dt>
+                <dd className="text-lg font-bold text-[#00cfff]">{weather.rainfallForecastMm} mm</dd>
+              </div>
+            </dl>
+          </div>
         )}
       </div>
 

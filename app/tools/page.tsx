@@ -12,7 +12,7 @@ export default function ToolsPage() {
       <p className="label">🛠️ Tools · local-first</p>
       <h1 className="mt-3 text-3xl font-bold md:text-4xl">Weather &amp; watering planner</h1>
       <p className="mt-3 max-w-2xl text-sm text-[#aabac3]">
-        Fetch live weather with no API key, then see how the same inputs our library uses produce a plan.
+        Look up live weather by US ZIP code (or lat/lon) with no API key, then see how the same inputs our library uses produce a plan. Temperature is shown in both °C and °F.
         Every plan cites its evidence and is marked <code>measured: false</code>. No values are saved, no account is needed.
       </p>
       <div className="mt-8">
@@ -23,7 +23,7 @@ export default function ToolsPage() {
         <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-[#e6edf7]/80">
           <li>Demonstration heuristic only — not agronomic advice.</li>
           <li>No hardware control: this tool does not drive pumps or valves.</li>
-          <li>Coordinates are sent to Open-Meteo for the weather request; no sensor data is sent.</li>
+          <li>A ZIP code is sent to zippopotam.us, then resolved coordinates go to Open-Meteo. No sensor data is sent.</li>
         </ul>
       </div>
     </main>
