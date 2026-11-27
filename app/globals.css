@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --void: #05070b;
+  --deep: #0a0f17;
+  --graphite: #121821;
+  --cyan: #00cfff;
+  --blue: #12b5ff;
+  --purple: #7a5cff;
+  --green: #22e0a1;
+  --platinum: #e6edf7;
+  --silver: #aabac3;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(135deg, var(--void) 0%, var(--deep) 40%, var(--graphite) 100%);
+  color: var(--platinum);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  min-height: 100vh;
+}
+
+main { max-width: 72rem; margin: 0 auto; padding: 3.5rem 1.5rem; }
+h1, h2, h3 { letter-spacing: -0.02em; line-height: 1.2; }
+a { color: var(--blue); text-decoration: underline; text-underline-offset: 4px; }
+a:hover { color: var(--cyan); }
+
+.card {
+  border: 1px solid rgba(230, 237, 247, 0.12);
+  background: rgba(5, 7, 11, 0.55);
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+}
+.hero {
+  border: 2px solid rgba(0, 207, 255, 0.3);
+  background: linear-gradient(135deg, rgba(0,207,255,0.10), var(--deep) 55%, var(--void));
+  border-radius: 1rem;
+  padding: 2rem;
+}
+.label {
+  font-family: ui-monospace, monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+.planned { color: var(--purple); }
+.badge {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid rgba(122, 92, 255, 0.5);
+  border-radius: 999px;
+  padding: 0.2rem 0.7rem;
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--purple);
+}
+table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+th, td { border-bottom: 1px solid rgba(230,237,247,0.1); padding: 0.6rem; text-align: left; }
+th { color: var(--cyan); font-weight: 600; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}

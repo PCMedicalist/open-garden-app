@@ -1,0 +1,12 @@
+node_modules/
+.next/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+*.token
+*.key
+*.pem
+.DS_Store
+__pycache__/
+*.pyc
