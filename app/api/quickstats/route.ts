@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import {
-  assertWithinLimit, buildCountUrl, buildDataUrl, parseAcreage, parseCount, readKey,
+  assertWithinLimit, buildCountUrl, buildDataUrl, parseAcreage, parseCount, readKey, QUICKSTATS_TIMEOUT_MS,
 } from "@/lib/quickstats";
 
 export const runtime = "nodejs";
@@ -34,7 +34,7 @@ export async function GET(request: NextRequest) {
 
   try {
     // Docs: determine the returned record count BEFORE the main call.
-    const countRes = await fetch(buildCountUrl(key, params), { cache: "no-store" });
+    const countRes = await fetch(buildCountUrl(key, params), { cache: "no-store", signal: AbortSignal.timeout(QUICKSTATS_TIMEOUT_MS) });
     if (!countRes.ok) {
       return NextResponse.json({ available: false, reason: `count request failed (${countRes.status})` }, { status: 502 });
     }
@@ -42,7 +42,7 @@ export async function GET(request: NextRequest) {
     if (!count.available) return NextResponse.json(count, { status: 502 });
     assertWithinLimit(count.count);
 
-    const dataRes = await fetch(buildDataUrl(key, params), { cache: "no-store" });
+    const dataRes = await fetch(buildDataUrl(key, params), { cache: "no-store", signal: AbortSignal.timeout(QUICKSTATS_TIMEOUT_MS) });
     if (!dataRes.ok) {
       return NextResponse.json({ available: false, reason: `data request failed (${dataRes.status})` }, { status: 502 });
     }

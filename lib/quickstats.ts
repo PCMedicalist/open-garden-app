@@ -4,14 +4,22 @@
 // Strict parsing: no key -> explicit unavailable; malformed -> throw, never fabricate.
 
 export const QUICKSTATS_ENDPOINT = "https://quickstats.nass.usda.gov/api";
+/** Upstream calls fail loudly instead of hanging the whole request. */
+export const QUICKSTATS_TIMEOUT_MS = 12_000;
 export type QuickStatsEnv = { QUICKSTATS_API_KEY?: string };
 
 export type CountResult = { available: true; count: number } | { available: false; reason: string };
 
 /** Get the key from the server environment only. Never inline a literal key. */
 export function readKey(env: Record<string, string | undefined>): string | null {
-  const key = env.QUICKSTATS_API_KEY;
-  return typeof key === "string" && key.trim().length > 0 ? key.trim() : null;
+  // Accept both names: QUICKSTATS_API_KEY (documented default) and
+  // NASS_QUICK_STATS (operator's Vercel/local variable). Never log or return
+  // the value in a response — only the server uses it.
+  const candidates = [env.QUICKSTATS_API_KEY, env.NASS_QUICK_STATS];
+  for (const key of candidates) {
+    if (typeof key === "string" && key.trim().length > 0) return key.trim();
+  }
+  return null;
 }
 
 export function buildCountUrl(key: string, params: Record<string, string>): string {

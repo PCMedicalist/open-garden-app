@@ -42,7 +42,7 @@ zippopotam.us — both are public and keyless. See [`.env.example`](.env.example
 1. Agree to the NASS Terms of Service and register at https://quickstats.nass.usda.gov/api/ with a
    valid email address. The key is emailed to you and must be used on every future request.
 2. Copy `.env.example` to `.env.local` and set `QUICKSTATS_API_KEY=your_key_here`.
-3. In Vercel, add the same `QUICKSTATS_API_KEY` under the project's Environment Variables and redeploy.
+3. In Vercel, add the same variable name (`QUICKSTATS_API_KEY` or `NASS_QUICK_STATS`) under the project's Environment Variables and redeploy.
 The key stays server-side in `/api/quickstats`; it is never sent to the browser and never has a
 `NEXT_PUBLIC_` prefix. Without a key the page says "QuickStats data unavailable" — it never shows
 placeholder numbers. Requests call `get_counts` first (the API's 50,000-record limit) then `api_GET`.

@@ -8,6 +8,8 @@ test("key is read only from server env, never inlined", () => {
   assert.equal(readKey({}), null);
   assert.equal(readKey({ QUICKSTATS_API_KEY: "   " }), null);
   assert.equal(readKey({ QUICKSTATS_API_KEY: " real-key " }), "real-key");
+  assert.equal(readKey({ NASS_QUICK_STATS: "nass-key" }), "nass-key");
+  assert.equal(readKey({ QUICKSTATS_API_KEY: "", NASS_QUICK_STATS: "fallback" }), "fallback");
 });
 
 test("URLs put the key in the query and never expose it in code", () => {
