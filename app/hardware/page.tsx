@@ -9,7 +9,7 @@ const rows = [
   ["GroundMoisture(depth_cm, volumetric_pct)", "Capacitive soil sensor at a known depth", "Adafruit STEMMA Soil Sensor (I2C capacitive); avoid resistive probes — they corrode"],
   ["AirHumidity(relative_pct, temperature_c)", "Digital humidity + temperature sensor", "DHT22-class or better; or a local weather station feed"],
   ["WeatherInput(rain, humidity, temperature)", "External weather data source", "Open-Meteo (keyless) — not a local sensor"],
-  ["GeoLocation(lat, lon, elevation, timezone)", "GPS module or manual entry", "Range-validated; round coordinates for privacy"],
+  ["Geographic location (latitude, longitude, elevation, time zone)", "Global Positioning System module or manual entry", "Range-validated; round coordinates for privacy"],
   ["CameraOverlay(image_ref, annotations)", "Any camera + local inference", "USB / Pi camera / phone images; store references and bboxes, not photos"],
   ["VirtualizationManifest(scene, camera_poses)", "Local scene renderer", "three.js or local MuJoCo; digital twin lives outside git"],
 ];

@@ -46,6 +46,8 @@ test("water budget never goes negative and never invents rain", () => {
 test("outlook totals, frost flags and sources are honest", () => {
   const result = buildOutlook(DAYS, DEFAULT_CROP, { zip: "78701", place: "Austin", state: "TX", latitude: 30.27, longitude: -97.74 });
   assert.equal(result.days.length, 3);
+  assert.equal(result.days[0].tMaxC, 20);
+  assert.equal(result.days[0].tMinC, 3.1);
   assert.equal(result.frostDays, 1);
   assert.equal(result.totalRainMm, 3.5);
   assert.equal(result.totalDeficitMm, 3 + 0 + 2.5);

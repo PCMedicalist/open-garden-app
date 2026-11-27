@@ -45,7 +45,7 @@ python3 -m garden_os.demo`}
           <h2 className="text-xl font-semibold text-[#159447]">Weather source</h2>
           <p className="mt-2 text-sm text-[#17361f]/80">
             Open-Meteo is the keyless default; Weather Underground / Weather Channel require an account and key.
-            NWS is a US cross-check. No prices quoted — verify provider sites.
+            The National Weather Service is a United States cross-check. No prices quoted — verify provider sites.
           </p>
           <p className="mt-2 text-sm">
             <a href="https://github.com/PCMedicalist/open-garden-os/blob/main/docs/WEATHER-SOURCES.md" target="_blank" rel="noopener noreferrer">Weather research ↗</a>

@@ -78,7 +78,7 @@ export default function PrecisionAgPlanner() {
           Size the pilot to your acreage and layout. Quantities are computed from your inputs —
           prices are deliberately absent because they vary by region and vendor. The recipe starts with
           2–3 management zones, two root-zone depths per zone, one weather station, one flow meter per
-          irrigation zone, and a soil lab baseline.
+          irrigation zone, and a soil laboratory baseline.
         </p>
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           <label className="text-sm"><span className="block text-[#4d6b52]">Management zones</span>
@@ -88,7 +88,7 @@ export default function PrecisionAgPlanner() {
           <label className="text-sm"><span className="block text-[#4d6b52]">Irrigation zones (flow meters)</span>
             <input className="mt-1 w-full" type="number" min="0" value={bom.irrigationZones} onChange={(e) => num("irrigationZones", e.target.value)} /></label>
           {([
-            ["includeWeatherStation", "Weather station"], ["includeLabBaseline", "Soil lab baseline"],
+            ["includeWeatherStation", "Weather station"], ["includeLabBaseline", "Soil laboratory baseline"],
             ["includeGateway", "LoRaWAN / cellular gateway"], ["includeCamera", "Fixed RGB camera per zone"],
           ] as const).map(([key, label]) => (
             <label key={key} className="flex items-center gap-2 text-sm text-[#17361f]">

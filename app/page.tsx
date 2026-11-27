@@ -39,7 +39,7 @@ export default function Home() {
             Open the tools →
           </Link>
           <Link href="/docs" className="rounded-md border border-[#d98324] px-5 py-3 font-semibold text-[#d98324]" style={{ textDecoration: "none" }}>
-            Read the docs
+            Read the documentation
           </Link>
         </div>
       </section>
@@ -74,10 +74,10 @@ export default function Home() {
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           {[
             { href: "/tools", t: "Tools", d: "Live weather lookup and the watering planner." },
-            { href: "/outlook", t: "7-day outlook", d: "GDD, frost flags and a rain-vs-need budget from real forecast days." },
+            { href: "/outlook", t: "Seven-day outlook", d: "Growing degree days, frost flags and a rain-versus-need budget from real forecast days." },
             { href: "/research", t: "Research", d: "Texas 2025–26 data + an all-50-state source picker." },
             { href: "/hardware", t: "Hardware", d: "Compatible sensor classes mapped to the data contracts." },
-            { href: "/docs", t: "Docs", d: "Architecture, privacy, quick start and contribution rules." },
+            { href: "/docs", t: "Documentation", d: "Architecture, privacy, quick start and contribution rules." },
           ].map((x) => (
             <Link key={x.href} href={x.href} className="card block" style={{ textDecoration: "none" }}>
               <h3 className="text-lg font-semibold text-[#159447]">{x.t}</h3>

@@ -12,7 +12,7 @@ export default function ToolsPage() {
       <p className="label">🛠️ Tools · local-first</p>
       <h1 className="mt-3 text-3xl font-bold md:text-4xl">Weather &amp; watering planner</h1>
       <p className="mt-3 max-w-2xl text-sm text-[#4d6b52]">
-        Look up live weather by US ZIP code (or lat/lon) with no API key, then see how the same inputs our library uses produce a plan. Temperature is shown in both °C and °F.
+        Look up live weather by United States postal code (or latitude and longitude) with no application programming interface key, then see how the same inputs our library uses produce a plan. Temperature is shown in both Celsius and Fahrenheit.
         Every plan cites its evidence and is marked <code>measured: false</code>. No values are saved, no account is needed.
       </p>
       <div className="mt-8">

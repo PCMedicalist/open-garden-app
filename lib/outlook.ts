@@ -31,6 +31,8 @@ export const DEFAULT_CROP: CropThresholds = {
 
 export type DayOutlook = {
   date: string;
+  tMaxC: number; // daily high, Celsius
+  tMinC: number; // daily low, Celsius
   gdd: number;
   frostRisk: boolean;
   sunshineHours: number;
@@ -118,6 +120,8 @@ export function buildOutlook(days: DailyWeather[], crop: CropThresholds, where: 
   }
   const out: DayOutlook[] = days.map((day) => ({
     date: day.date,
+    tMaxC: day.tMaxC,
+    tMinC: day.tMinC,
     gdd: growingDegreeDays(day, crop.gddBaseC, crop.gddCeilingC),
     frostRisk: day.tMinC <= crop.frostToleranceC,
     sunshineHours: day.sunshineHours,

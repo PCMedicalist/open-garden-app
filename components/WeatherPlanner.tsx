@@ -82,12 +82,12 @@ export function WeatherPlanner() {
       <div className="card">
         <h2 className="text-xl font-semibold text-[#159447]">1 · Live weather</h2>
         <p className="mt-2 text-sm text-[#4d6b52]">
-          Enter a 5-digit US ZIP, or fall back to latitude/longitude. Keyless services: zippopotam.us for ZIP lookup,
+          Enter a five-digit United States postal code, or fall back to latitude and longitude. Keyless services: zippopotam.us for postal code lookup,
           Open-Meteo for weather. Coordinates go to those providers — no sensor data is sent.
         </p>
         <div className="mt-4 grid grid-cols-2 gap-3">
           <label className="text-sm">
-            ZIP code (US)
+            Postal code (United States)
             <input className="mt-1 w-full rounded bg-[#e3f1dc] border border-[#17361f]/30 px-3 py-2" value={zip} onChange={(e) => setZip(e.target.value)} inputMode="numeric" maxLength={5} placeholder="78701" />
           </label>
           <label className="text-sm">

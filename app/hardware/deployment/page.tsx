@@ -58,8 +58,8 @@ export default function DeploymentPage() {
         <p className="mt-2 text-sm text-[#17361f]/85">
           Field sensors feed a gateway, which sends data to a central platform for analysis, alerts and
           controlled irrigation. LoRaWAN gateways or cellular modems serve remote fields; industrial loggers
-          handle SDI-12, Modbus or RS-485; solar + batteries + weatherproof enclosures keep the site running.
-          GPS-enabled tablets capture scouting and sampling. Use a local server or database with backups and
+          handle SDI-12, Modbus, or RS-485; solar + batteries + weatherproof enclosures keep the site running.
+          Global Positioning System enabled tablets capture scouting and sampling. Use a local server or database with backups and
           offline buffering — Green Thumb&apos;s local-first stance means that store is yours, not a vendor account.
         </p>
       </section>
