@@ -28,6 +28,8 @@ npm run dev
 
 Open http://localhost:3000. The weather tool needs network only when you click "Fetch live weather"; everything else works offline.
 
+Live once Vercel auto-deploy is connected to this repo. Status is checked by build + clean-clone verification, not claimed here.
+
 ## Deploy
 
 Push to `main` and Vercel builds automatically (the repo is configured for auto-deploy — no manual step). Build must pass locally first: `npm run build` → "Compiled successfully".
