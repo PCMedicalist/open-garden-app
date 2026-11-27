@@ -19,6 +19,14 @@ export default function ToolsPage() {
         <WeatherPlanner />
       </div>
       <div className="mt-10 card">
+        <h2 className="text-xl font-semibold">Go deeper · 7-day field outlook</h2>
+        <p className="mt-2 text-sm text-[#e6edf7]/80">
+          Need more than one day? The <a href="/outlook" className="text-[#22e0a1] underline">7-day field outlook</a>
+          pulls a week of real daily forecast data and shows growing degree days, frost-risk flags and a rain-vs-need
+          budget — with thresholds you set and the formulas shown.
+        </p>
+      </div>
+      <div className="mt-10 card">
         <h2 className="text-xl font-semibold">Boundaries</h2>
         <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-[#e6edf7]/80">
           <li>Demonstration heuristic only — not agronomic advice.</li>
