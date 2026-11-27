@@ -35,10 +35,17 @@ npm run dev
 
 Open **http://localhost:3000** (the dev server address), type a postal code, hit *Fetch live weather*. That's the whole onboarding.
 
-**No API key or `.env` file is needed.** Weather comes from Open-Meteo and postal codes from
-zippopotam.us — both are public and keyless. See [`.env.example`](.env.example) for the explicit
-statement and the only safe pattern to use *if* a keyed integration is ever added. Never place a
-server-side secret in a `NEXT_PUBLIC_` variable: it would be shipped to every browser.
+**No API key is needed for the core app.** Weather comes from Open-Meteo and postal codes from
+zippopotam.us — both are public and keyless. See [`.env.example`](.env.example) for the full setup.
+
+**Optional: real USDA state figures.** To enable live QuickStats figures on the state research page:
+1. Agree to the NASS Terms of Service and register at https://quickstats.nass.usda.gov/api/ with a
+   valid email address. The key is emailed to you and must be used on every future request.
+2. Copy `.env.example` to `.env.local` and set `QUICKSTATS_API_KEY=your_key_here`.
+3. In Vercel, add the same `QUICKSTATS_API_KEY` under the project's Environment Variables and redeploy.
+The key stays server-side in `/api/quickstats`; it is never sent to the browser and never has a
+`NEXT_PUBLIC_` prefix. Without a key the page says "QuickStats data unavailable" — it never shows
+placeholder numbers. Requests call `get_counts` first (the API's 50,000-record limit) then `api_GET`.
 
 Before opening a PR, run the full gate:
 

@@ -1,15 +1,45 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { STATE_BY_CODE, STATES } from "@/lib/states";
+
+type QuickStatsState =
+  | { status: "idle" }
+  | { status: "loading" }
+  | { status: "ready"; count: number; rows: { commodity: string; statistic: string; value: number; unit: string; year: number; county: string | null }[] }
+  | { status: "unavailable"; reason: string };
 
 export default function StateResearch() {
   const [code, setCode] = useState("TX");
   const [query, setQuery] = useState("");
+  const [quickstats, setQuickstats] = useState<QuickStatsState>({ status: "idle" });
   const state = STATE_BY_CODE[code];
   const filtered = STATES.filter((s) =>
     s.name.toLowerCase().includes(query.trim().toLowerCase()) || s.code.toLowerCase().includes(query.trim().toLowerCase())
   );
+
+  // Real QuickStats data only when a server-side key is configured. The route
+  // returns 503 with an explicit reason otherwise — never fabricated numbers.
+  useEffect(() => {
+    let cancelled = false;
+    async function load() {
+      setQuickstats({ status: "loading" });
+      try {
+        const res = await fetch(`/api/quickstats?state=${encodeURIComponent(code)}&commodity=CORN&year=2024`);
+        const data = await res.json();
+        if (cancelled) return;
+        if (!res.ok || !data.available) {
+          setQuickstats({ status: "unavailable", reason: data.reason ?? `request failed (${res.status})` });
+          return;
+        }
+        setQuickstats({ status: "ready", count: data.count, rows: data.rows });
+      } catch {
+        if (!cancelled) setQuickstats({ status: "unavailable", reason: "QuickStats service unreachable" });
+      }
+    }
+    load();
+    return () => { cancelled = true; };
+  }, [code]);
 
   return (
     <div className="mt-8 card">
@@ -40,27 +70,51 @@ export default function StateResearch() {
         <p className="mt-1 text-sm text-[#17361f]/80">
           Official source: <a className="underline" href={state.nassUrl} target="_blank" rel="noopener noreferrer">USDA NASS — {state.name} statistics ↗</a>
         </p>
-        {state.hasLocalDataset ? (
+        {state.hasLocalDataset && (
           <p className="mt-2 text-sm text-[#17361f]/80">
             Specific sourced figures are reproduced in the Texas section below — 2025 planting intentions and 2026 wheat varieties.
           </p>
-        ) : (
+        )}
+        <p className="mt-2 text-sm text-[#4d6b52]">
+          No hand-copied state figures here. Follow the official source above for current data — we will not publish numbers we have not checked.
+        </p>
+        <div className="mt-3 text-sm text-[#17361f]/80">
+          <span className="font-semibold">What to check on the official page:</span>
+          <ul className="mt-1 list-disc space-y-1 pl-5">
+            <li>State planting intentions and final acreage (NASS Prospective Plantings / Crop Production)</li>
+            <li>County-level yields and crop progress — useful for local variety and rotation decisions</li>
+            <li>Your state&apos;s top field crops and vegetables, then confirm with your local land-grant extension office</li>
+          </ul>
+        </div>
+      </div>
+
+      <div className="mt-4 rounded-lg border border-[#d98324]/40 bg-[#fff6e4] p-4">
+        <h3 className="text-lg font-bold">Live QuickStats figures (optional)</h3>
+        <p className="mt-1 text-sm text-[#a35b12]">
+          These rows come from USDA NASS QuickStats at request time, only when a server-side
+          <code> QUICKSTATS_API_KEY </code> is configured. Nothing is shown if the key is missing — no placeholder values.
+        </p>
+        {quickstats.status === "loading" && <p className="mt-2 text-sm">Checking QuickStats…</p>}
+        {quickstats.status === "unavailable" && (
+          <p className="mt-2 text-sm">QuickStats data unavailable: {quickstats.reason}</p>
+        )}
+        {quickstats.status === "ready" && (
           <>
-          <p className="mt-2 text-sm text-[#4d6b52]">
-            No state-specific figures are reproduced here. Follow the official source above for current data — we will not publish numbers we have not checked.
-          </p>
-          <div className="mt-3 text-sm text-[#17361f]/80">
-            <span className="font-semibold">What to check on the official page:</span>
-            <ul className="mt-1 list-disc space-y-1 pl-5">
-              <li>State planting intentions and final acreage (NASS Prospective Plantings / Crop Production)</li>
-              <li>County-level yields and crop progress — useful for local variety and rotation decisions</li>
-              <li>Your state&apos;s top field crops and vegetables, then confirm with your local land-grant extension office</li>
-            </ul>
-          </div>
+            <p className="mt-2 text-sm">{quickstats.count} rows returned for {state.name} — corn, acre planted, 2024.</p>
+            <div className="mt-2 overflow-x-auto">
+              <table>
+                <thead><tr><th>County</th><th>Statistic</th><th>Value</th><th>Unit</th><th>Year</th></tr></thead>
+                <tbody>{quickstats.rows.slice(0, 25).map((r, i) => (
+                  <tr key={i}>
+                    <td>{r.county ?? "State total"}</td><td>{r.statistic}</td>
+                    <td>{r.value.toLocaleString()}</td><td>{r.unit}</td><td>{r.year}</td>
+                  </tr>
+                ))}</tbody>
+              </table>
+            </div>
           </>
         )}
       </div>
-      <p className="mt-3 text-xs text-[#4d6b52]/80">{filtered.length} of {STATES.length} states shown.</p>
     </div>
   );
 }
