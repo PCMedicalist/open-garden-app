@@ -17,6 +17,10 @@ const rows = [
 export default function HardwarePage() {
   return (
     <main>
+      <div className="mb-6 flex flex-wrap gap-3 text-sm">
+        <a href="/hardware/inventory" className="font-semibold text-[#0e7a3d] underline">Precision-ag inventory + pilot BOM →</a>
+        <a href="/hardware/deployment" className="font-semibold text-[#0e7a3d] underline">Deployment sequence →</a>
+      </div>
       <p className="label">🔌 Hardware · data-shape compatibility</p>
       <h1 className="mt-3 text-3xl font-bold md:text-4xl">What can feed the contracts</h1>
       <p className="mt-3 max-w-2xl text-sm text-[#4d6b52]">
@@ -50,7 +54,7 @@ export default function HardwarePage() {
         <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-[#17361f]/80">
           <li>Direct pump/valve GPIO control — needs a separate human-reviewed safety layer.</li>
           <li>Cloud-only sensors that require an account as the only data path.</li>
-          <li>Drones, satellite imagery, commercial farm machinery (research only).</li>
+          <li>Camera / drone analysis as a diagnosis — imagery flags areas to investigate, not causes. See the <a href="/hardware/inventory" className="underline">full inventory</a>.</li>
           <li>Any claim that a product is &ldquo;certified compatible&rdquo; — we validate data shape, not devices.</li>
         </ul>
       </section>
