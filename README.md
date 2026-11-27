@@ -1,43 +1,122 @@
-# Green Thumb
+# 🌱 Green Thumb
 
-Green Thumb is the web companion to [Open Garden OS](https://github.com/PCMedicalist/open-garden-os) — local-first gardening tools that run in your browser and keep your data on your machine. (Repository URL stays `open-garden-app` for stable links.)
+**Gardening tools that stay on your machine.** No account. No telemetry. No "sign up to water your tomatoes."
 
-## What it does
+Green Thumb is the web companion to [Open Garden OS](https://github.com/PCMedicalist/open-garden-os). It's an open-source, local-first gardening dashboard for homeowners of every caliber — from a single windowsill plant to a backyard with sensors and cameras. Built by [PCMedicalist](https://github.com/PCMedicalist), Apache-2.0, and wide open to contributors.
 
-- **Live weather lookup** by US ZIP code (keyless zippopotam.us geocoding) or lat/lon, with keyless Open-Meteo weather. Temperature shows in both °C and °F.
-- **Watering planner** using the same evidence-bound logic as the Python library: every plan cites real sensor IDs and is marked `measured: false`.
-- **Research pages** with sourced USDA NASS 2025 Texas planting figures, 2026 wheat varieties, a clearly-labelled rotation proposal, and home-garden varieties from Texas A&M AgriLife.
-- **Hardware guide** mapping sensor classes to the exact data contracts.
-- **Docs** linking to the core library, privacy rules and contribution guidance.
+> **Real talk:** this is an early build (v0.1). The planner is a demonstration heuristic, not agronomic advice. It never controls pumps or valves. Everything says what it is — including what it isn't.
 
-**Not agronomic advice. No hardware control. No account. No telemetry. No garden data stored by this app.**
+---
 
-## Stack
+## ✨ What you can do right now
 
-Next.js 14 (App Router), React 18, TypeScript, Tailwind. No external runtime dependencies beyond the framework and Vercel analytics.
+| Thing | What it actually does |
+|---|---|
+| 🌤️ **Live weather** | Type a US ZIP (or lat/lon) → get real temperature in **°C *and* °F**, humidity, and rain forecast. Keyless APIs, no signup. |
+| 💧 **Watering planner** | Enter soil moisture at 10/30 cm → get a plan that cites the exact sensor IDs behind it, marked `measured: false`. |
+| 📊 **Research** | Sourced USDA NASS 2025 Texas crop figures, 2026 wheat varieties, a clearly-labelled rotation proposal, and home-garden varieties from Texas A&M AgriLife. |
+| 🔌 **Hardware map** | Which sensor classes map to which data fields — and what we deliberately don't support yet. |
+| 🧭 **Almanacs** | Farmers' Almanac and The Old Farmer's Almanac, cited and linked — never scraped or copied. |
 
-## Local development
+**No garden data is stored. Nothing about your plants leaves this app.**
+
+---
+
+## 🚀 30-second start
 
 ```bash
+git clone https://github.com/PCMedicalist/open-garden-app.git
+cd open-garden-app
 npm ci
-npm run typecheck
-npm test
-npm run build
 npm run dev
 ```
 
-Open http://localhost:3000. The weather tool needs network only when you click "Fetch live weather"; everything else works offline.
+Open **http://localhost:3000** (the dev server address), type a ZIP, hit *Fetch live weather*. That's the whole onboarding.
 
-Live once Vercel auto-deploy is connected to this repo. Status is checked by build + clean-clone verification, not claimed here.
+Before opening a PR, run the full gate:
 
-## Deploy
+```bash
+npm run typecheck   # zero errors
+npm test            # 14 tests, offline
+npm run build       # must say "Compiled successfully"
+```
 
-Push to `main` and Vercel builds automatically (the repo is configured for auto-deploy — no manual step). Build must pass locally first: `npm run build` → "Compiled successfully".
+---
 
-## Privacy
+## 🧠 How it works (the short version)
 
-Coordinates you enter are sent to Open-Meteo for the weather request; no sensor values, camera data or identity are sent. The app stores nothing. See [PRIVACY.md](PRIVACY.md).
+```
+ZIP ──► zippopotam.us ──► coordinates ──► Open-Meteo ──► weather
+                                                          │
+soil sensors ──────────────────────────────────────────► plan
+                                                          │
+                                    evidence: ["soil-10cm", "weather:open-meteo"]
+                                    measured: false
+```
 
-## Licence
+Every number in a plan traces back to an input. If an input is missing or out of range, the code **fails loudly** instead of inventing a value. That's the whole design philosophy in one sentence.
+
+Three tiers, one data model — you never have to migrate when you add hardware:
+
+- **Seed** — phone only, manual notes.
+- **Sprout** — soil + humidity sensors, local watering plans.
+- **Canopy** — camera overlays + a digital twin of your garden.
+
+---
+
+## 🦀 Why isn't this written in Rust?
+
+Fair question, and worth an honest answer rather than a meme.
+
+| Concern | Why TypeScript/Python won here | Where Rust *does* make sense later |
+|---|---|---|
+| **Target** | This is a browser UI deployed on Vercel. TypeScript runs in the browser and in Next.js with zero compile-to-JS step. | A native sensor gateway (ESP32-class / local daemon) reading serial/I²C, where memory safety + no GC pauses matter. |
+| **Data resources** | Weather + ZIP come from public JSON APIs. The "data work" is validation and mapping, not heavy parsing. Python/TS handle that in a few lines with stdlib. | High-frequency sampling (many sensors at 50 Hz+) or a zero-dependency edge binary. |
+| **Contributors** | A homeowner who wants to add a plant variety shouldn't need a Rust toolchain to send a PR. | Optional: a `green-thumb-edge` crate for local hardware, published separately. |
+| **Honesty** | Using Rust to *look* fast while shipping a web app would be theater. | If we need it, we'll add it where it earns its keep — and say exactly why. |
+
+**Short version:** Rust isn't excluded; it just hasn't earned a place in the data path *yet*. The contracts are language-agnostic (typed JSON + validation), so a Rust gateway can join later without changing anything here. If you want to build that crate, open an issue — that's a genuinely good first big contribution.
+
+---
+
+## 🤝 Want to contribute? You're the reason this exists
+
+No gatekeeping, no "you must have 10 years of experience" energy. If you've ever killed a plant, you qualify.
+
+**Good places to start:**
+- 📱 Add your local Extension's frost dates as a *citation* (never copy almanac tables — see [docs/ALMANAC.md](https://github.com/PCMedicalist/open-garden-os/blob/main/docs/ALMANAC.md)).
+- 🌡️ Add a Celsius/Fahrenheit preference without hiding either scale.
+- 🧪 Write a test that breaks something — we'd rather find it than ship it.
+- 📝 Fix copy that sounds like advice when it should sound like information.
+- 🦀 Prototype the Rust sensor gateway in a separate repo, then tell us what the contract should be.
+
+**House rules** (short, not legalese):
+1. Local-first. No required API keys, accounts, or cloud data pipeline.
+2. No personal garden data in commits. Synthetic fixtures only.
+3. Add tests. `npm test` must stay green.
+4. Cite sources; never present reported figures as our results or as advice.
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) for the formal version.
+
+---
+
+## 🔐 Privacy, for real
+
+- ZIP → `zippopotam.us`; resolved coordinates → `open-meteo.com`. That's the entire network footprint.
+- No sensor values, camera images, or identity are sent anywhere.
+- Nothing is stored — no cookies, no database, no local profile.
+- Details: [PRIVACY.md](PRIVACY.md)
+
+---
+
+## 🗺️ Project family
+
+- [Open Garden OS](https://github.com/PCMedicalist/open-garden-os) — the core Python library (contracts, scheduler, optional local-LLM monitor).
+- **Green Thumb** — this web app. (Repo URL stays `open-garden-app` so existing links keep working.)
+- Agriculture research notes (sourced Texas 2025–26 data and home-garden varieties) are kept in a private research portfolio; published figures are summarized on the **Research** page of this app.
+
+---
+
+## 📄 Licence
 
 Apache-2.0 — see [LICENSE](LICENSE) and [NOTICE](NOTICE). © 2026 PCMedicalist — All Rights Reserved
