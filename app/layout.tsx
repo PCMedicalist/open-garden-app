@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import "./globals.css";
 
@@ -16,34 +16,69 @@ export const metadata: Metadata = {
   },
 };
 
+// Mobile mini-app: explicit viewport, no forced zoom, theme matches the garden palette.
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+  themeColor: "#f6fbf4",
+};
+
 const nav = [
-  { href: "/", label: "Home" },
-  { href: "/tools", label: "Tools" },
-  { href: "/research", label: "Research" },
-  { href: "/hardware", label: "Hardware" },
-  { href: "/docs", label: "Docs" },
+  { href: "/", label: "Home", icon: "🏠" },
+  { href: "/tools", label: "Tools", icon: "🛠️" },
+  { href: "/outlook", label: "Outlook", icon: "📈" },
+  { href: "/research", label: "Research", icon: "📚" },
+  { href: "/hardware", label: "Hardware", icon: "🔌" },
+  { href: "/docs", label: "Docs", icon: "📖" },
+];
+
+const tabs = [
+  { href: "/", label: "Home", icon: "🏠" },
+  { href: "/tools", label: "Tools", icon: "🛠️" },
+  { href: "/outlook", label: "Outlook", icon: "📈" },
+  { href: "/research", label: "Research", icon: "📚" },
+  { href: "/docs", label: "Docs", icon: "📖" },
 ];
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <body>
-        <header className="sticky top-0 z-50 border-b border-white/10 bg-[#050a14]/85 backdrop-blur">
-          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-6 py-4">
-            <Link href="/" className="font-bold tracking-wide text-[#00cfff]" style={{ textDecoration: "none" }}>
-              🌱 GREEN THUMB
+        <header className="sticky top-0 z-50 border-b border-[#159447]/20 bg-[#f2f9ee]/90 backdrop-blur-md">
+          <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-3 md:px-6 md:py-4">
+            <Link href="/" className="flex items-center gap-2 text-lg font-extrabold tracking-tight text-[#0e7a3d] no-underline">
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#159447] text-lg shadow-sm">🌱</span>
+              <span>Green Thumb</span>
             </Link>
-            <nav className="flex flex-wrap gap-4 text-sm" aria-label="Primary">
+            <nav className="hidden gap-1 text-sm md:flex" aria-label="Primary">
               {nav.map((n) => (
-                <Link key={n.href} href={n.href} className="text-[#aabac3] hover:text-[#00cfff]">
+                <Link key={n.href} href={n.href}
+                  className="rounded-lg px-3 py-2 font-semibold text-[#4d6b52] no-underline hover:bg-[#e3f1dc] hover:text-[#0e7a3d]">
                   {n.label}
                 </Link>
               ))}
             </nav>
           </div>
         </header>
+
         {children}
-        <footer className="border-t border-white/10 px-6 py-8 text-center text-xs text-[#aabac3]">
+
+        {/* Mini-app bottom tabs — phones only */}
+        <nav className="fixed inset-x-0 bottom-0 z-50 border-t border-[#159447]/20 bg-[#ffffff]/95 backdrop-blur-md md:hidden"
+          aria-label="Mobile">
+          <div className="mx-auto grid max-w-lg grid-cols-5">
+            {tabs.map((t) => (
+              <Link key={t.href} href={t.href}
+                className="flex min-h-[60px] flex-col items-center justify-center gap-0.5 text-[11px] font-semibold text-[#4d6b52] no-underline active:bg-[#e3f1dc]">
+                <span className="text-lg" aria-hidden="true">{t.icon}</span>
+                {t.label}
+              </Link>
+            ))}
+          </div>
+        </nav>
+
+        <footer className="border-t border-[#159447]/15 px-6 py-8 pb-24 text-center text-xs font-medium text-[#17361f] md:pb-8">
           <p>Green Thumb by Open Garden OS · Apache-2.0 · Local-first, no account, no telemetry.</p>
           <p className="mt-2">Informational research tool — not agronomic advice. © 2026 PCMedicalist — All Rights Reserved</p>
           <p className="mt-2">

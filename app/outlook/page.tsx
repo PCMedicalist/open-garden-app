@@ -10,17 +10,17 @@ export const metadata: Metadata = {
 export default function OutlookPage() {
   return (
     <main className="mx-auto max-w-5xl px-6 py-14">
-      <p className="text-xs uppercase tracking-widest text-[#22e0a1] font-bold">Advanced tool</p>
+      <p className="text-xs uppercase tracking-widest text-[#0e7a3d] font-bold">Advanced tool</p>
       <h1 className="mt-3 text-4xl font-bold">7-day field outlook</h1>
-      <p className="mt-4 max-w-3xl text-[#e6edf7]/80">
+      <p className="mt-4 max-w-3xl text-[#17361f]/80">
         The next step past a single weather reading. Green Thumb pulls seven real forecast days and
         turns them into growing degree days, frost-risk flags and a simple water budget — using
         thresholds you set, with the formula shown next to every result.
       </p>
       <OutlookTool />
       <div className="mt-8 flex flex-wrap gap-3">
-        <Link href="/tools" className="text-[#22e0a1] underline">← Weather &amp; watering tools</Link>
-        <Link href="/research" className="text-[#22e0a1] underline">Research &amp; sources →</Link>
+        <Link href="/tools" className="text-[#0e7a3d] underline">← Weather &amp; watering tools</Link>
+        <Link href="/research" className="text-[#0e7a3d] underline">Research &amp; sources →</Link>
       </div>
     </main>
   );

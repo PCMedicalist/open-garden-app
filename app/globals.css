@@ -2,66 +2,103 @@
 @tailwind components;
 @tailwind utilities;
 
+/* 🌱 Green Thumb — bright, growing, garden-first theme.
+   All color lives here (or in the mapped Tailwind tokens in components).
+   Warm off-white soil, leaf greens, sunflower accents, deep-forest ink. */
+
 :root {
-  --void: #05070b;
-  --deep: #0a0f17;
-  --graphite: #121821;
-  --cyan: #00cfff;
-  --blue: #12b5ff;
-  --purple: #7a5cff;
-  --green: #22e0a1;
-  --platinum: #e6edf7;
-  --silver: #aabac3;
+  --soil: #f6fbf4;        /* page background */
+  --leaf-pale: #eef7e9;   /* panels */
+  --leaf-soft: #e3f1dc;   /* cards */
+  --leaf: #159447;        /* primary green */
+  --leaf-deep: #0e7a3d;   /* strong green */
+  --leaf-dark: #0b5a2c;   /* hover */
+  --sun: #d98324;         /* sunflower accent */
+  --tomato: #c2413a;      /* alerts */
+  --ink: #17361f;         /* primary text */
+  --moss: #4d6b52;        /* secondary text */
+  --white: #ffffff;
 }
+
+* { -webkit-tap-highlight-color: transparent; }
 
 html, body {
   margin: 0;
   padding: 0;
-  background: linear-gradient(135deg, var(--void) 0%, var(--deep) 40%, var(--graphite) 100%);
-  color: var(--platinum);
+  background:
+    radial-gradient(1100px 600px at 8% -8%, #dff3d4 0%, transparent 55%),
+    radial-gradient(900px 500px at 100% 0%, #fff3cf 0%, transparent 50%),
+    var(--soil);
+  background-attachment: fixed;
+  color: var(--ink);
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   min-height: 100vh;
 }
 
-main { max-width: 72rem; margin: 0 auto; padding: 3.5rem 1.5rem; }
-h1, h2, h3 { letter-spacing: -0.02em; line-height: 1.2; }
-a { color: var(--blue); text-decoration: underline; text-underline-offset: 4px; }
-a:hover { color: var(--cyan); }
+main { max-width: 72rem; margin: 0 auto; padding: 2rem 1.25rem 6rem; }
+h1, h2, h3 { letter-spacing: -0.02em; line-height: 1.2; color: var(--ink); }
+a { color: var(--leaf-deep); text-decoration: underline; text-underline-offset: 4px; }
+a:hover { color: var(--leaf-dark); }
 
 .card {
-  border: 1px solid rgba(230, 237, 247, 0.12);
-  background: rgba(5, 7, 11, 0.55);
-  border-radius: 0.75rem;
-  padding: 1.5rem;
+  border: 1px solid rgba(21, 148, 71, 0.16);
+  background: rgba(255, 255, 255, 0.86);
+  border-radius: 1rem;
+  padding: 1.25rem;
+  box-shadow: 0 8px 26px rgba(21, 94, 45, 0.07);
+  backdrop-filter: blur(6px);
 }
 .hero {
-  border: 2px solid rgba(0, 207, 255, 0.3);
-  background: linear-gradient(135deg, rgba(0,207,255,0.10), var(--deep) 55%, var(--void));
-  border-radius: 1rem;
+  border: 2px solid rgba(21, 148, 71, 0.28);
+  background: linear-gradient(135deg, #e6f6dc 0%, #fff8e2 100%);
+  border-radius: 1.25rem;
   padding: 2rem;
+  box-shadow: 0 14px 40px rgba(21, 94, 45, 0.10);
 }
 .label {
   font-family: ui-monospace, monospace;
   font-size: 0.7rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--cyan);
+  color: var(--leaf-deep);
 }
-.planned { color: var(--purple); }
+.planned { color: var(--sun); }
 .badge {
   display: inline-flex;
   align-items: center;
-  border: 1px solid rgba(122, 92, 255, 0.5);
+  border: 1px solid rgba(217, 131, 36, 0.5);
+  background: #fff6e4;
   border-radius: 999px;
   padding: 0.2rem 0.7rem;
   font-size: 0.65rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--purple);
+  color: #a35b12;
 }
+
 table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
-th, td { border-bottom: 1px solid rgba(230,237,247,0.1); padding: 0.6rem; text-align: left; }
-th { color: var(--cyan); font-weight: 600; }
+th, td { border-bottom: 1px solid rgba(23, 54, 31, 0.10); padding: 0.6rem; text-align: left; }
+th { color: var(--leaf-deep); font-weight: 700; }
+tbody tr:hover { background: rgba(21, 148, 71, 0.05); }
+
+/* Form controls — bright, high-contrast, touch-friendly. */
+input, select {
+  color: var(--ink);
+  background: var(--white);
+  border: 1px solid rgba(23, 54, 31, 0.22);
+  border-radius: 0.6rem;
+  min-height: 44px;
+  font-size: 16px; /* avoids iOS zoom-on-focus */
+}
+button { min-height: 44px; }
+
+/* Mobile mini-app polish. */
+@media (max-width: 640px) {
+  main { padding: 1.25rem 1rem 6.5rem; }
+  .hero { padding: 1.25rem; border-radius: 1rem; }
+  .card { padding: 1rem; }
+  table { display: block; overflow-x: auto; white-space: nowrap; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }

@@ -60,7 +60,7 @@ export default function OutlookTool() {
   return (
     <div className="mt-8 card">
       <h2 className="text-xl font-bold">7-day field outlook</h2>
-      <p className="mt-2 text-sm text-[#e6edf7]/80">
+      <p className="mt-2 text-sm text-[#17361f]/80">
         Enter a US ZIP and your own crop thresholds. We fetch seven days of real keyless Open-Meteo
         daily data and show growing degree days, frost flags and a simple rain-vs-need budget.
         You set the thresholds — we do not tell you what to grow or when to plant.
@@ -68,46 +68,46 @@ export default function OutlookTool() {
 
       <div className="mt-4 grid gap-3 md:grid-cols-2">
         <label className="text-sm">
-          <span className="block text-[#aabac3]">State — all 50 supported</span>
-          <select className="mt-1 w-full rounded bg-[#0d131c] border border-white/15 p-2"
+          <span className="block text-[#4d6b52]">State — all 50 supported</span>
+          <select className="mt-1 w-full rounded bg-[#ffffff] border border-[#17361f]/30 p-2"
             value={stateCode} onChange={(e) => setStateCode(e.target.value)}>
             {STATES.map((st) => <option key={st.code} value={st.code}>{st.name}</option>)}
           </select>
         </label>
         <label className="text-sm">
-          <span className="block text-[#aabac3]">Location mode</span>
-          <select className="mt-1 w-full rounded bg-[#0d131c] border border-white/15 p-2"
+          <span className="block text-[#4d6b52]">Location mode</span>
+          <select className="mt-1 w-full rounded bg-[#ffffff] border border-[#17361f]/30 p-2"
             value={useZip ? "zip" : "center"} onChange={(e) => setUseZip(e.target.value === "zip")}>
             <option value="zip">Exact ZIP code</option>
             <option value="center">State map center (approximate)</option>
           </select>
         </label>
         <label className="text-sm">
-          <span className="block text-[#aabac3]">ZIP code (US) {!useZip && "— ignored in map-center mode"}</span>
-          <input className="mt-1 w-full rounded bg-[#0d131c] border border-white/15 p-2 disabled:opacity-40" value={zip}
+          <span className="block text-[#4d6b52]">ZIP code (US) {!useZip && "— ignored in map-center mode"}</span>
+          <input className="mt-1 w-full rounded bg-[#ffffff] border border-[#17361f]/30 p-2 disabled:opacity-40" value={zip}
             onChange={(e) => setZip(e.target.value)} inputMode="numeric" maxLength={5} disabled={!useZip} />
         </label>
         <label className="text-sm">
-          <span className="block text-[#aabac3]">Crop label</span>
-          <input className="mt-1 w-full rounded bg-[#0d131c] border border-white/15 p-2" value={crop.label}
+          <span className="block text-[#4d6b52]">Crop label</span>
+          <input className="mt-1 w-full rounded bg-[#ffffff] border border-[#17361f]/30 p-2" value={crop.label}
             onChange={(e) => setCrop((c) => ({ ...c, label: e.target.value }))} />
         </label>
-        <label className="text-sm"><span className="block text-[#aabac3]">GDD base °C</span>
-          <input type="number" className="mt-1 w-full rounded bg-[#0d131c] border border-white/15 p-2"
+        <label className="text-sm"><span className="block text-[#4d6b52]">GDD base °C</span>
+          <input type="number" className="mt-1 w-full rounded bg-[#ffffff] border border-[#17361f]/30 p-2"
             value={crop.gddBaseC} onChange={(e) => setNum("gddBaseC", e.target.value)} /></label>
-        <label className="text-sm"><span className="block text-[#aabac3]">GDD ceiling °C</span>
-          <input type="number" className="mt-1 w-full rounded bg-[#0d131c] border border-white/15 p-2"
+        <label className="text-sm"><span className="block text-[#4d6b52]">GDD ceiling °C</span>
+          <input type="number" className="mt-1 w-full rounded bg-[#ffffff] border border-[#17361f]/30 p-2"
             value={crop.gddCeilingC} onChange={(e) => setNum("gddCeilingC", e.target.value)} /></label>
-        <label className="text-sm"><span className="block text-[#aabac3]">Frost damage below °C</span>
-          <input type="number" className="mt-1 w-full rounded bg-[#0d131c] border border-white/15 p-2"
+        <label className="text-sm"><span className="block text-[#4d6b52]">Frost damage below °C</span>
+          <input type="number" className="mt-1 w-full rounded bg-[#ffffff] border border-[#17361f]/30 p-2"
             value={crop.frostToleranceC} onChange={(e) => setNum("frostToleranceC", e.target.value)} /></label>
-        <label className="text-sm"><span className="block text-[#aabac3]">Your water need (mm/day)</span>
-          <input type="number" className="mt-1 w-full rounded bg-[#0d131c] border border-white/15 p-2"
+        <label className="text-sm"><span className="block text-[#4d6b52]">Your water need (mm/day)</span>
+          <input type="number" className="mt-1 w-full rounded bg-[#ffffff] border border-[#17361f]/30 p-2"
             value={crop.dailyWaterMm} onChange={(e) => setNum("dailyWaterMm", e.target.value)} /></label>
       </div>
 
       <button type="button" onClick={load} disabled={state === "loading"}
-        className="mt-4 rounded-lg border-2 border-[#22e0a1]/60 bg-[#22e0a1]/10 px-5 py-2 text-sm font-bold text-[#22e0a1] hover:bg-[#22e0a1]/20 disabled:opacity-50">
+        className="mt-4 rounded-lg border-2 border-[#0e7a3d]/60 bg-[#0e7a3d]/10 px-5 py-2 text-sm font-bold text-[#0e7a3d] hover:bg-[#0e7a3d]/20 disabled:opacity-50">
         {state === "loading" ? "Loading 7 days…" : "Build 7-day outlook"}
       </button>
 
@@ -115,20 +115,20 @@ export default function OutlookTool() {
 
       {state === "ready" && result && (
         <div>
-          <p className="mt-4 text-sm text-[#22e0a1]">📍 {where}</p>
+          <p className="mt-4 text-sm text-[#0e7a3d]">📍 {where}</p>
           <div className="mt-3 grid grid-cols-2 gap-3 text-sm md:grid-cols-4">
-            <div className="rounded border border-white/10 p-3"><span className="block text-[#aabac3]">Total GDD</span><strong>{result.totalGdd}</strong></div>
-            <div className="rounded border border-white/10 p-3"><span className="block text-[#aabac3]">Frost-risk days</span><strong>{result.frostDays}</strong></div>
-            <div className="rounded border border-white/10 p-3"><span className="block text-[#aabac3]">Forecast rain</span><strong>{result.totalRainMm} mm</strong></div>
-            <div className="rounded border border-white/10 p-3"><span className="block text-[#aabac3]">Rain deficit</span><strong>{result.totalDeficitMm} mm</strong></div>
+            <div className="rounded border border-[#159447]/20 p-3"><span className="block text-[#4d6b52]">Total GDD</span><strong>{result.totalGdd}</strong></div>
+            <div className="rounded border border-[#159447]/20 p-3"><span className="block text-[#4d6b52]">Frost-risk days</span><strong>{result.frostDays}</strong></div>
+            <div className="rounded border border-[#159447]/20 p-3"><span className="block text-[#4d6b52]">Forecast rain</span><strong>{result.totalRainMm} mm</strong></div>
+            <div className="rounded border border-[#159447]/20 p-3"><span className="block text-[#4d6b52]">Rain deficit</span><strong>{result.totalDeficitMm} mm</strong></div>
           </div>
 
           <div className="mt-4 overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="text-[#aabac3]"><tr><th className="py-2">Date</th><th>GDD</th><th>Frost</th><th>Rain</th><th>Deficit</th><th>Sun</th><th>Wind</th></tr></thead>
+              <thead className="text-[#4d6b52]"><tr><th className="py-2">Date</th><th>GDD</th><th>Frost</th><th>Rain</th><th>Deficit</th><th>Sun</th><th>Wind</th></tr></thead>
               <tbody>
                 {result.days.map((d) => (
-                  <tr key={d.date} className="border-t border-white/10">
+                  <tr key={d.date} className="border-t border-[#159447]/20">
                     <td className="py-2">{d.date}</td>
                     <td>{d.gdd}</td>
                     <td>{d.frostRisk ? "⚠ risk" : "—"}</td>
@@ -141,7 +141,7 @@ export default function OutlookTool() {
               </tbody>
             </table>
           </div>
-          <p className="mt-3 text-xs text-[#aabac3]/80">
+          <p className="mt-3 text-xs text-[#4d6b52]/80">
             GDD = max(0, min(ceiling − base, ((Tmax + Tmin)/2) − base)). Deficit = max(0, your mm/day − forecast rain).
             Both are transparent heuristics over real forecast values — this is NOT agronomic advice, evapotranspiration, or a planting recommendation.
             Sources: Open-Meteo daily forecast; ZIP resolved via zippopotam.us. The GDD and budget

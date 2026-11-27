@@ -31,16 +31,16 @@ export default function ResearchPage() {
     <main>
       <p className="label">📊 Research · sourced</p>
       <h1 className="mt-3 text-3xl font-bold md:text-4xl">Texas crops &amp; home gardens</h1>
-      <p className="mt-3 max-w-2xl text-sm text-[#aabac3]">
+      <p className="mt-3 max-w-2xl text-sm text-[#4d6b52]">
         Cited facts about what growers reported — not recommendations, not our results. Verify locally before any planting decision.
       </p>
       <p className="mt-3 text-sm">
-        <a href="/research/states" className="text-[#22e0a1] underline">All 50 states → USDA NASS sources ↗</a>
+        <a href="/research/states" className="text-[#0e7a3d] underline">All 50 states → USDA NASS sources ↗</a>
       </p>
 
       <section className="mt-10">
         <h2 className="text-2xl font-bold">Texas planting intentions · 2025</h2>
-        <p className="mt-2 text-sm text-[#aabac3]">
+        <p className="mt-2 text-sm text-[#4d6b52]">
           USDA NASS Prospective Plantings, 31 Mar 2025 (March survey intentions, not final harvest).{" "}
           <a href="https://www.nass.usda.gov/sites/default/files/Statistics_by_State/Texas/Publications/Current_News_Release/2025_Rls/spr-plantings-2025.pdf" target="_blank" rel="noopener noreferrer">Source PDF ↗</a>
         </p>
@@ -54,7 +54,7 @@ export default function ResearchPage() {
 
       <section className="mt-12">
         <h2 className="text-2xl font-bold">Texas wheat varieties · 2026</h2>
-        <p className="mt-2 text-sm text-[#aabac3]">
+        <p className="mt-2 text-sm text-[#4d6b52]">
           NASS + Texas A&amp;M AgriLife survey, Dec 2025–Jan 2026. TAM 204 moved from 5th to 1st.{" "}
           <a href="https://www.nass.usda.gov/sites/default/files/Statistics_by_State/Texas/Publications/Current_News_Release/2026_Rls/tx-wheat-variety-nass-2026%20final.pdf" target="_blank" rel="noopener noreferrer">Source PDF ↗</a>
         </p>
@@ -64,18 +64,18 @@ export default function ResearchPage() {
             <tbody>{varieties.map(([v, p, r]) => <tr key={v}><td>{v}</td><td>{p}</td><td>{r}</td></tr>)}</tbody>
           </table>
         </div>
-        <p className="mt-3 text-sm text-[#e6edf7]/80">
+        <p className="mt-3 text-sm text-[#17361f]/80">
           Class mix: Hard Red Winter 78.1%, Hard Red Spring 5.5%, Soft Red Winter 1.2%, White 0.2%, Unknown 15.0%.
         </p>
       </section>
 
       <section className="mt-12 card">
         <h2 className="text-2xl font-bold">Crop rotation · our proposal</h2>
-        <p className="mt-2 text-sm text-[#e6edf7]/80">
+        <p className="mt-2 text-sm text-[#17361f]/80">
           <span className="badge">Planned</span> The sources above publish what was planted — not a rotation schedule.
           These sequences are inputs to a digital twin, to be validated against local Extension guidance.
         </p>
-        <ul className="mt-4 list-disc space-y-2 pl-5 text-sm text-[#e6edf7]/80">
+        <ul className="mt-4 list-disc space-y-2 pl-5 text-sm text-[#17361f]/80">
           <li>High-plains demo graph: winter wheat → corn → sorghum → upland cotton.</li>
           <li>Home-garden demo: cool-season cole crops → warm-season fruiting → fall cole → winter soil-building cover.</li>
         </ul>
@@ -83,7 +83,7 @@ export default function ResearchPage() {
 
       <section className="mt-12 card">
         <h2 className="text-2xl font-bold">Home garden varieties</h2>
-        <p className="mt-2 text-sm text-[#e6edf7]/80">
+        <p className="mt-2 text-sm text-[#17361f]/80">
           Texas A&amp;M AgriLife&apos;s{" "}
           <a href="https://agrilifeextension.tamu.edu/library/gardening/texas-home-vegetable-gardening-guide/" target="_blank" rel="noopener noreferrer">Home Vegetable Gardening Guide ↗</a>{" "}
           notes ~1 in 3 families gardens, mostly in urban areas; Texas gardeners can produce year-round. Varieties we model:
@@ -94,7 +94,7 @@ export default function ResearchPage() {
 
       <section className="mt-12 card">
         <h2 className="text-2xl font-bold">Almanacs · cited, not copied</h2>
-        <p className="mt-2 text-sm text-[#e6edf7]/80">
+        <p className="mt-2 text-sm text-[#17361f]/80">
           Two <strong>distinct</strong> publications are widely used reference material for long-range weather and
           planting dates — <a href="https://www.farmersalmanac.com/" target="_blank" rel="noopener noreferrer">Farmers&apos; Almanac ↗</a>{" "}
           (Almanac Publishing Co.) and{" "}
@@ -103,7 +103,7 @@ export default function ResearchPage() {
           Neither exposes a public JSON API (both <code>/api</code> paths return 404), and site terms restrict copying or
           redistributing their content — so we <strong>link and cite, never scrape</strong>.
         </p>
-        <p className="mt-3 text-sm text-[#aabac3]">
+        <p className="mt-3 text-sm text-[#4d6b52]">
           You can enter your own frost-free dates from a source you consulted into the core library&apos;s
           <code> SeasonalContext</code>; it records the citation and reports informational status only.
           No source we checked publishes an independently verified accuracy metric for long-range predictions, so we
@@ -114,7 +114,7 @@ export default function ResearchPage() {
 
       <section className="mt-12 card">
         <h2 className="text-2xl font-bold">Open Garden OS</h2>
-        <p className="mt-2 text-sm text-[#e6edf7]/80">
+        <p className="mt-2 text-sm text-[#17361f]/80">
           The three-tier open-source homeowner project this app supports — Seed (phone only), Sprout (sensors +
           AI watering reminders), Canopy (camera overlay + digital twin).{" "}
           <a href="https://github.com/PCMedicalist/open-garden-os" target="_blank" rel="noopener noreferrer">Core library on GitHub ↗</a>

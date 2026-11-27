@@ -19,7 +19,7 @@ export default function HardwarePage() {
     <main>
       <p className="label">🔌 Hardware · data-shape compatibility</p>
       <h1 className="mt-3 text-3xl font-bold md:text-4xl">What can feed the contracts</h1>
-      <p className="mt-3 max-w-2xl text-sm text-[#aabac3]">
+      <p className="mt-3 max-w-2xl text-sm text-[#4d6b52]">
         Compatibility means data shape, not brand: a device is usable if it produces a number in the contract&apos;s
         units, with a stable ID and timestamp. No product is endorsed; no prices quoted.{" "}
         <a href="https://github.com/PCMedicalist/open-garden-os/blob/main/docs/HARDWARE.md" target="_blank" rel="noopener noreferrer">Full guide ↗</a>
@@ -40,14 +40,14 @@ export default function HardwarePage() {
         ].map((x) => (
           <article key={x.t} className="card">
             <p className="label">{x.t}</p>
-            <p className="mt-2 text-sm text-[#e6edf7]/80">{x.d}</p>
+            <p className="mt-2 text-sm text-[#17361f]/80">{x.d}</p>
           </article>
         ))}
       </section>
 
       <section className="mt-12 card">
         <h2 className="text-2xl font-bold">Not supported yet</h2>
-        <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-[#e6edf7]/80">
+        <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-[#17361f]/80">
           <li>Direct pump/valve GPIO control — needs a separate human-reviewed safety layer.</li>
           <li>Cloud-only sensors that require an account as the only data path.</li>
           <li>Drones, satellite imagery, commercial farm machinery (research only).</li>

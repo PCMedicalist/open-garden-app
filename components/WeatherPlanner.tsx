@@ -80,53 +80,53 @@ export function WeatherPlanner() {
   return (
     <div className="grid gap-6 md:grid-cols-2">
       <div className="card">
-        <h2 className="text-xl font-semibold text-[#00cfff]">1 · Live weather</h2>
-        <p className="mt-2 text-sm text-[#aabac3]">
+        <h2 className="text-xl font-semibold text-[#159447]">1 · Live weather</h2>
+        <p className="mt-2 text-sm text-[#4d6b52]">
           Enter a 5-digit US ZIP, or fall back to latitude/longitude. Keyless services: zippopotam.us for ZIP lookup,
           Open-Meteo for weather. Coordinates go to those providers — no sensor data is sent.
         </p>
         <div className="mt-4 grid grid-cols-2 gap-3">
           <label className="text-sm">
             ZIP code (US)
-            <input className="mt-1 w-full rounded bg-[#121821] border border-white/15 px-3 py-2" value={zip} onChange={(e) => setZip(e.target.value)} inputMode="numeric" maxLength={5} placeholder="78701" />
+            <input className="mt-1 w-full rounded bg-[#e3f1dc] border border-[#17361f]/30 px-3 py-2" value={zip} onChange={(e) => setZip(e.target.value)} inputMode="numeric" maxLength={5} placeholder="78701" />
           </label>
           <label className="text-sm">
             Temperature unit
-            <span className="mt-1 block w-full rounded bg-[#121821] border border-white/15 px-3 py-2 text-[#aabac3]">°C and °F shown</span>
+            <span className="mt-1 block w-full rounded bg-[#e3f1dc] border border-[#17361f]/30 px-3 py-2 text-[#4d6b52]">°C and °F shown</span>
           </label>
         </div>
         <details className="mt-3 text-sm">
-          <summary className="cursor-pointer text-[#12b5ff]">Use latitude / longitude instead</summary>
+          <summary className="cursor-pointer text-[#1aa85a]">Use latitude / longitude instead</summary>
           <div className="mt-3 grid grid-cols-2 gap-3">
             <label className="text-sm">
               Latitude
-              <input className="mt-1 w-full rounded bg-[#121821] border border-white/15 px-3 py-2" value={lat} onChange={(e) => setLat(e.target.value)} inputMode="decimal" placeholder="30.2672" />
+              <input className="mt-1 w-full rounded bg-[#e3f1dc] border border-[#17361f]/30 px-3 py-2" value={lat} onChange={(e) => setLat(e.target.value)} inputMode="decimal" placeholder="30.2672" />
             </label>
             <label className="text-sm">
               Longitude
-              <input className="mt-1 w-full rounded bg-[#121821] border border-white/15 px-3 py-2" value={lon} onChange={(e) => setLon(e.target.value)} inputMode="decimal" placeholder="-97.7431" />
+              <input className="mt-1 w-full rounded bg-[#e3f1dc] border border-[#17361f]/30 px-3 py-2" value={lon} onChange={(e) => setLon(e.target.value)} inputMode="decimal" placeholder="-97.7431" />
             </label>
           </div>
         </details>
-        <p className="mt-2 text-xs text-[#aabac3]">Leave ZIP empty to use the coordinates above. If both are given, ZIP wins.</p>
-        <button onClick={load} disabled={state === "loading"} className="mt-4 rounded-md bg-[#00cfff] px-5 py-2 font-semibold text-[#05070b] disabled:opacity-50">
+        <p className="mt-2 text-xs text-[#4d6b52]">Leave ZIP empty to use the coordinates above. If both are given, ZIP wins.</p>
+        <button onClick={load} disabled={state === "loading"} className="mt-4 rounded-md bg-[#159447] px-5 py-2 font-semibold text-[#f6fbf4] disabled:opacity-50">
           {state === "loading" ? "Loading…" : "Fetch live weather"}
         </button>
         {state === "ready" && weather && (
           <div>
-            {where && <p className="mt-3 text-sm text-[#22e0a1]">📍 {where}</p>}
+            {where && <p className="mt-3 text-sm text-[#0e7a3d]">📍 {where}</p>}
             <dl className="mt-3 grid grid-cols-3 gap-3 text-sm">
-              <div className="rounded border border-white/10 p-3">
-                <dt className="text-[#aabac3] text-xs">Temperature</dt>
-                <dd className="text-base font-bold text-[#00cfff]">{formatTemperature(weather.temperatureC)}</dd>
+              <div className="rounded border border-[#159447]/20 p-3">
+                <dt className="text-[#4d6b52] text-xs">Temperature</dt>
+                <dd className="text-base font-bold text-[#159447]">{formatTemperature(weather.temperatureC)}</dd>
               </div>
-              <div className="rounded border border-white/10 p-3">
-                <dt className="text-[#aabac3] text-xs">Humidity</dt>
-                <dd className="text-lg font-bold text-[#00cfff]">{weather.humidityPct}%</dd>
+              <div className="rounded border border-[#159447]/20 p-3">
+                <dt className="text-[#4d6b52] text-xs">Humidity</dt>
+                <dd className="text-lg font-bold text-[#159447]">{weather.humidityPct}%</dd>
               </div>
-              <div className="rounded border border-white/10 p-3">
-                <dt className="text-[#aabac3] text-xs">Rain forecast</dt>
-                <dd className="text-lg font-bold text-[#00cfff]">{weather.rainfallForecastMm} mm</dd>
+              <div className="rounded border border-[#159447]/20 p-3">
+                <dt className="text-[#4d6b52] text-xs">Rain forecast</dt>
+                <dd className="text-lg font-bold text-[#159447]">{weather.rainfallForecastMm} mm</dd>
               </div>
             </dl>
           </div>
@@ -134,26 +134,26 @@ export function WeatherPlanner() {
       </div>
 
       <div className="card">
-        <h2 className="text-xl font-semibold text-[#00cfff]">2 · Watering plan</h2>
-        <p className="mt-2 text-sm text-[#aabac3]">
+        <h2 className="text-xl font-semibold text-[#159447]">2 · Watering plan</h2>
+        <p className="mt-2 text-sm text-[#4d6b52]">
           Enter volumetric soil moisture at 10 cm and 30 cm. Demonstration heuristic only — not agronomic advice.
         </p>
         <label className="mt-4 block text-sm">
           Moisture % (comma-separated)
-          <input className="mt-1 w-full rounded bg-[#121821] border border-white/15 px-3 py-2" value={moisture} onChange={(e) => setMoisture(e.target.value)} />
+          <input className="mt-1 w-full rounded bg-[#e3f1dc] border border-[#17361f]/30 px-3 py-2" value={moisture} onChange={(e) => setMoisture(e.target.value)} />
         </label>
-        <button onClick={runPlan} disabled={!weather} className="mt-4 rounded-md border border-[#7a5cff] px-5 py-2 font-semibold text-[#7a5cff] disabled:opacity-40">
+        <button onClick={runPlan} disabled={!weather} className="mt-4 rounded-md border border-[#d98324] px-5 py-2 font-semibold text-[#d98324] disabled:opacity-40">
           Build plan
         </button>
         {plan && (
-          <div className="mt-4 rounded border border-white/10 bg-[#05070b] p-4 text-sm">
-            <p className="text-xs uppercase tracking-widest text-[#22e0a1]">Plan only · measured: false</p>
-            <p className="mt-2 text-2xl font-bold">{plan.durationMin} min <span className="text-base text-[#aabac3]">/ {plan.volumeL} L</span></p>
-            <p className="mt-2 text-[#e6edf7]/80">{plan.rationale}</p>
-            <p className="mt-2 text-xs text-[#aabac3]">Evidence: {plan.evidence.join(", ")}</p>
+          <div className="mt-4 rounded border border-[#159447]/20 bg-[#f6fbf4] p-4 text-sm">
+            <p className="text-xs uppercase tracking-widest text-[#0e7a3d]">Plan only · measured: false</p>
+            <p className="mt-2 text-2xl font-bold">{plan.durationMin} min <span className="text-base text-[#4d6b52]">/ {plan.volumeL} L</span></p>
+            <p className="mt-2 text-[#17361f]/80">{plan.rationale}</p>
+            <p className="mt-2 text-xs text-[#4d6b52]">Evidence: {plan.evidence.join(", ")}</p>
           </div>
         )}
-        {error && <p className="mt-3 text-sm text-[#ff6b81]">Error: {error}</p>}
+        {error && <p className="mt-3 text-sm text-[#c2413a]">Error: {error}</p>}
       </div>
     </div>
   );

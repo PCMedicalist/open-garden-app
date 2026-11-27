@@ -10,20 +10,20 @@ export default function DocsPage() {
     <main>
       <p className="label">📚 Docs</p>
       <h1 className="mt-3 text-3xl font-bold md:text-4xl">Quick start</h1>
-      <pre className="mt-6 overflow-x-auto rounded-lg border border-white/10 bg-[#05070b] p-4 text-sm">
+      <pre className="mt-6 overflow-x-auto rounded-lg border border-[#159447]/20/10 bg-[#f6fbf4] p-4 text-sm">
 {`git clone https://github.com/PCMedicalist/open-garden-os.git
 cd open-garden-os
 python3 -m unittest discover -s tests -v
 python3 -m garden_os.demo`}
       </pre>
-      <p className="mt-3 text-sm text-[#aabac3]">
+      <p className="mt-3 text-sm text-[#4d6b52]">
         The demo prints a real baseline plan from a synthetic fixture. No hardware, no account, no network.
       </p>
 
       <section className="mt-10 grid gap-4 md:grid-cols-2">
         <article className="card">
-          <h2 className="text-xl font-semibold text-[#00cfff]">Architecture</h2>
-          <p className="mt-2 text-sm text-[#e6edf7]/80">
+          <h2 className="text-xl font-semibold text-[#159447]">Architecture</h2>
+          <p className="mt-2 text-sm text-[#17361f]/80">
             Typed snapshot → validation → baseline rule engine or optional local-LLM monitor → evidence-bound plan
             (<code>measured: false</code>). The LLM path fails loudly on hallucinated IDs, bad JSON or inadequate context.
           </p>
@@ -32,8 +32,8 @@ python3 -m garden_os.demo`}
           </p>
         </article>
         <article className="card">
-          <h2 className="text-xl font-semibold text-[#00cfff]">Privacy</h2>
-          <p className="mt-2 text-sm text-[#e6edf7]/80">
+          <h2 className="text-xl font-semibold text-[#159447]">Privacy</h2>
+          <p className="mt-2 text-sm text-[#17361f]/80">
             No account, no telemetry, no cloud calls in the default path. Do not commit real coordinates or identifiable
             photos. The shipped fixture is synthetic and safe to share.
           </p>
@@ -42,8 +42,8 @@ python3 -m garden_os.demo`}
           </p>
         </article>
         <article className="card">
-          <h2 className="text-xl font-semibold text-[#00cfff]">Weather source</h2>
-          <p className="mt-2 text-sm text-[#e6edf7]/80">
+          <h2 className="text-xl font-semibold text-[#159447]">Weather source</h2>
+          <p className="mt-2 text-sm text-[#17361f]/80">
             Open-Meteo is the keyless default; Weather Underground / Weather Channel require an account and key.
             NWS is a US cross-check. No prices quoted — verify provider sites.
           </p>
@@ -52,8 +52,8 @@ python3 -m garden_os.demo`}
           </p>
         </article>
         <article className="card">
-          <h2 className="text-xl font-semibold text-[#00cfff]">Contributing</h2>
-          <p className="mt-2 text-sm text-[#e6edf7]/80">
+          <h2 className="text-xl font-semibold text-[#159447]">Contributing</h2>
+          <p className="mt-2 text-sm text-[#17361f]/80">
             Add tests, keep paths local-first and stdlib where possible, no personal garden data, no advice claims.
           </p>
           <p className="mt-2 text-sm">
@@ -64,7 +64,7 @@ python3 -m garden_os.demo`}
 
       <section className="mt-12 card">
         <h2 className="text-xl font-semibold">Green Thumb · this web app</h2>
-        <p className="mt-2 text-sm text-[#e6edf7]/80">
+        <p className="mt-2 text-sm text-[#17361f]/80">
           Built with Next.js 14 + TypeScript. Vercel auto-deploys when the GitHub repo is updated. All tool logic
           runs client-side; the app stores nothing about your garden.
         </p>
