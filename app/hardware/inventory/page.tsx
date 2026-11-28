@@ -20,7 +20,7 @@ export default function InventoryPage() {
       </p>
       <PrecisionAgPlanner />
       <div className="mt-8 flex flex-wrap gap-3">
-        <Link href="/hardware" className="text-[#0e7a3d] underline">← Contract-level hardware map</Link>
+        <Link href="/hardware" className="text-[#0e7a3d] underline">← Contract-level hardware map · <a href="/hardware/resources" className="underline">Verified resources</a></Link>
         <Link href="/hardware/deployment" className="text-[#0e7a3d] underline">Deployment sequence →</Link>
       </div>
     </main>

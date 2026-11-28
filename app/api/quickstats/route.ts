@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import {
   assertWithinLimit, buildCountUrl, buildDataUrl, parseAcreage, parseCount, readKey, QUICKSTATS_TIMEOUT_MS,
 } from "@/lib/quickstats";
+import { allow, record, snapshot } from "@/lib/quickstats-ledger";
 
 export const runtime = "nodejs";
 
@@ -12,8 +13,19 @@ export async function GET(request: NextRequest) {
   const key = readKey(process.env);
   if (!key) {
     return NextResponse.json(
-      { available: false, reason: "No QuickStats API key configured on the server. See .env.example." },
+      {
+        available: false,
+        reason: "No QuickStats API key configured on the server. See .env.example.",
+        usage: snapshot(),
+      },
       { status: 503 }
+    );
+  }
+
+  if (!allow()) {
+    return NextResponse.json(
+      { available: false, reason: "Daily QuickStats call ceiling reached on this server instance; try again tomorrow." },
+      { status: 429 }
     );
   }
 
@@ -36,22 +48,30 @@ export async function GET(request: NextRequest) {
     // Docs: determine the returned record count BEFORE the main call.
     const countRes = await fetch(buildCountUrl(key, params), { cache: "no-store", signal: AbortSignal.timeout(QUICKSTATS_TIMEOUT_MS) });
     if (!countRes.ok) {
+      record({ key, state, commodity, year, countsCall: true, dataCall: false, rows: 0, ok: false, reason: `count ${countRes.status}` });
       return NextResponse.json({ available: false, reason: `count request failed (${countRes.status})` }, { status: 502 });
     }
     const count = parseCount(await countRes.json());
-    if (!count.available) return NextResponse.json(count, { status: 502 });
+    if (count.available !== true) {
+      const reason = "reason" in count && typeof count.reason === "string" ? count.reason : "unknown count error";
+      record({ key, state, commodity, year, countsCall: true, dataCall: false, rows: 0, ok: false, reason });
+      return NextResponse.json(count, { status: 502 });
+    }
     assertWithinLimit(count.count);
 
     const dataRes = await fetch(buildDataUrl(key, params), { cache: "no-store", signal: AbortSignal.timeout(QUICKSTATS_TIMEOUT_MS) });
     if (!dataRes.ok) {
+      record({ key, state, commodity, year, countsCall: true, dataCall: true, rows: 0, ok: false, reason: `data ${dataRes.status}` });
       return NextResponse.json({ available: false, reason: `data request failed (${dataRes.status})` }, { status: 502 });
     }
     const rows = parseAcreage(await dataRes.json());
-    return NextResponse.json({ available: true, count: rows.length, rows, source: "USDA NASS QuickStats" }, {
+    record({ key, state, commodity, year, countsCall: true, dataCall: true, rows: rows.length, ok: true });
+    return NextResponse.json({ available: true, count: rows.length, rows, source: "USDA NASS QuickStats", usage: snapshot() }, {
       headers: { "Cache-Control": "public, s-maxage=86400, stale-while-revalidate=604800" },
     });
   } catch (err) {
     const reason = err instanceof Error ? err.message : "unknown QuickStats error";
+    record({ key, state, commodity, year, countsCall: true, dataCall: false, rows: 0, ok: false, reason });
     return NextResponse.json({ available: false, reason }, { status: 502 });
   }
 }
