@@ -45,7 +45,11 @@ zippopotam.us — both are public and keyless. See [`.env.example`](.env.example
 3. In Vercel, add the same variable name (`QUICKSTATS_API_KEY` or `NASS_QUICK_STATS`) under the project's Environment Variables and redeploy.
 The key stays server-side in `/api/quickstats`; it is never sent to the browser and never has a
 `NEXT_PUBLIC_` prefix. Without a key the page says "QuickStats data unavailable" — it never shows
-placeholder numbers. Requests call `get_counts` first (the API's 50,000-record limit) then `api_GET`.
+placeholder numbers. Requests call `get_counts` first (the API's 50,000-record limit) then `api_GET`,
+with one bounded retry on transient failures. A usage ledger records hashed key ids, real timestamps
+and call reasons at `/api/quickstats/usage` (safe to inspect — the key is never stored or returned),
+with a conservative 200-call-per-day ceiling per server instance. The state research page lets you
+choose commodity, statistic and year.
 
 Before opening a PR, run the full gate:
 

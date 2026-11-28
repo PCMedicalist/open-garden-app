@@ -43,3 +43,10 @@ test("acreage parser keeps real values and rejects malformed rows", () => {
   assert.throws(() => parseAcreage({ data: [{ Year: 2024 }] }), /invalid value/);
   assert.throws(() => parseAcreage({ nope: 1 }), /no data array/);
 });
+
+test("retry constants are bounded", async () => {
+  const q = await import("../lib/quickstats");
+  assert.equal(q.QUICKSTATS_ATTEMPTS, 2);
+  assert.ok(q.QUICKSTATS_RETRY_DELAY_MS <= 2000);
+  assert.ok(q.QUICKSTATS_TIMEOUT_MS <= 15000);
+});

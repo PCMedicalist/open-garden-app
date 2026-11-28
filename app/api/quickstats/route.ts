@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import {
-  assertWithinLimit, buildCountUrl, buildDataUrl, parseAcreage, parseCount, readKey, QUICKSTATS_TIMEOUT_MS,
+  assertWithinLimit, buildCountUrl, buildDataUrl, parseAcreage, parseCount, readKey, fetchWithRetry,
 } from "@/lib/quickstats";
 import { allow, record, snapshot } from "@/lib/quickstats-ledger";
 
@@ -46,7 +46,9 @@ export async function GET(request: NextRequest) {
 
   try {
     // Docs: determine the returned record count BEFORE the main call.
-    const countRes = await fetch(buildCountUrl(key, params), { cache: "no-store", signal: AbortSignal.timeout(QUICKSTATS_TIMEOUT_MS) });
+    const countRes = await fetchWithRetry(buildCountUrl(key, params), (attempt, failed) => {
+      if (failed) record({ key, state, commodity, year, countsCall: true, dataCall: false, rows: 0, ok: false, reason: `count attempt ${attempt} failed` });
+    });
     if (!countRes.ok) {
       record({ key, state, commodity, year, countsCall: true, dataCall: false, rows: 0, ok: false, reason: `count ${countRes.status}` });
       return NextResponse.json({ available: false, reason: `count request failed (${countRes.status})` }, { status: 502 });
@@ -59,7 +61,9 @@ export async function GET(request: NextRequest) {
     }
     assertWithinLimit(count.count);
 
-    const dataRes = await fetch(buildDataUrl(key, params), { cache: "no-store", signal: AbortSignal.timeout(QUICKSTATS_TIMEOUT_MS) });
+    const dataRes = await fetchWithRetry(buildDataUrl(key, params), (attempt, failed) => {
+      if (failed) record({ key, state, commodity, year, countsCall: true, dataCall: true, rows: 0, ok: false, reason: `data attempt ${attempt} failed` });
+    });
     if (!dataRes.ok) {
       record({ key, state, commodity, year, countsCall: true, dataCall: true, rows: 0, ok: false, reason: `data ${dataRes.status}` });
       return NextResponse.json({ available: false, reason: `data request failed (${dataRes.status})` }, { status: 502 });

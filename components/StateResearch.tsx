@@ -12,6 +12,9 @@ type QuickStatsState =
 export default function StateResearch() {
   const [code, setCode] = useState("TX");
   const [query, setQuery] = useState("");
+  const [commodity, setCommodity] = useState("CORN");
+  const [statistic, setStatistic] = useState("ACRE PLANTED");
+  const [year, setYear] = useState("2024");
   const [quickstats, setQuickstats] = useState<QuickStatsState>({ status: "idle" });
   const state = STATE_BY_CODE[code];
   const filtered = STATES.filter((s) =>
@@ -25,7 +28,7 @@ export default function StateResearch() {
     async function load() {
       setQuickstats({ status: "loading" });
       try {
-        const res = await fetch(`/api/quickstats?state=${encodeURIComponent(code)}&commodity=CORN&year=2024`);
+        const res = await fetch(`/api/quickstats?state=${encodeURIComponent(code)}&commodity=${encodeURIComponent(commodity)}&statistic=${encodeURIComponent(statistic)}&year=${encodeURIComponent(year)}`);
         const data = await res.json();
         if (cancelled) return;
         if (!res.ok || !data.available) {
@@ -39,7 +42,7 @@ export default function StateResearch() {
     }
     load();
     return () => { cancelled = true; };
-  }, [code]);
+  }, [code, commodity, statistic, year]);
 
   return (
     <div className="mt-8 card">
@@ -90,6 +93,20 @@ export default function StateResearch() {
 
       <div className="mt-4 rounded-lg border border-[#d98324]/40 bg-[#fff6e4] p-4">
         <h3 className="text-lg font-bold">Live QuickStats figures (optional)</h3>
+        <div className="mt-3 grid gap-3 sm:grid-cols-3">
+          <label className="text-sm"><span className="block text-[#4d6b52]">Commodity</span>
+            <select className="mt-1 w-full rounded bg-white border border-[#17361f]/30 p-2" value={commodity} onChange={(e) => setCommodity(e.target.value)}>
+              <option value="CORN">Corn</option><option value="SOYBEANS">Soybeans</option>
+              <option value="WHEAT">Wheat</option><option value="COTTON">Cotton</option>
+            </select></label>
+          <label className="text-sm"><span className="block text-[#4d6b52]">Statistic</span>
+            <select className="mt-1 w-full rounded bg-white border border-[#17361f]/30 p-2" value={statistic} onChange={(e) => setStatistic(e.target.value)}>
+              <option value="ACRE PLANTED">Acre planted</option><option value="YIELD">Yield</option>
+              <option value="ACRE HARVESTED">Acre harvested</option>
+            </select></label>
+          <label className="text-sm"><span className="block text-[#4d6b52]">Year</span>
+            <input className="mt-1 w-full rounded bg-white border border-[#17361f]/30 p-2" type="number" min="1900" max="2030" value={year} onChange={(e) => setYear(e.target.value)} /></label>
+        </div>
         <p className="mt-1 text-sm text-[#a35b12]">
           These rows come from USDA NASS QuickStats at request time, only when a server-side
           <code> QUICKSTATS_API_KEY </code> is configured. Nothing is shown if the key is missing — no placeholder values.
@@ -100,7 +117,7 @@ export default function StateResearch() {
         )}
         {quickstats.status === "ready" && (
           <>
-            <p className="mt-2 text-sm">{quickstats.count} rows returned for {state.name} — corn, acre planted, 2024.</p>
+            <p className="mt-2 text-sm">{quickstats.count} rows returned for {state.name} — {commodity.toLowerCase()}, {statistic.toLowerCase()}, {year}.</p>
             <div className="mt-2 overflow-x-auto">
               <table>
                 <thead><tr><th>County</th><th>Statistic</th><th>Value</th><th>Unit</th><th>Year</th></tr></thead>

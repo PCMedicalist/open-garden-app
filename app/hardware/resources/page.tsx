@@ -25,10 +25,19 @@ const resources = [
     ],
   },
   {
+    group: "Power and field computing",
+    items: [
+      { name: "USB Power Delivery specification", url: "https://www.usb.org/document-library/usb-power-delivery", note: "Official specification for USB power negotiation — useful when sizing solar, battery and charge-controller setups for field controllers." },
+      { name: "Open Garden OS core library", url: "https://github.com/PCMedicalist/open-garden-os", note: "The Apache-2.0 Python core with the data contracts, validators and baseline rules these hardware classes feed." },
+    ],
+  },
+  {
     group: "Weather and environmental data",
     items: [
       { name: "Open-Meteo API documentation", url: "https://open-meteo.com/en/docs", note: "Keyless forecast provider used by the weather tool and the seven-day outlook; confirms the daily fields we consume." },
       { name: "National Aeronautics and Space Administration POWER data access", url: "https://power.larc.nasa.gov/", note: "Public meteorological and solar data for cross-checking local station records." },
+      { name: "National Oceanic and Atmospheric Administration climate data", url: "https://www.ncei.noaa.gov/access/search/data-search/global-summary-of-the-day", note: "Official daily climate summaries for checking local weather-station records against a trusted source." },
+      { name: "Food and Agriculture Organization AQUASTAT", url: "https://www.fao.org/aquastat/en/", note: "Global water and agriculture data — useful context for irrigation planning and water-budget comparisons." },
     ],
   },
 ];

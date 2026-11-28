@@ -6,6 +6,8 @@
 export const QUICKSTATS_ENDPOINT = "https://quickstats.nass.usda.gov/api";
 /** Upstream calls fail loudly instead of hanging the whole request. */
 export const QUICKSTATS_TIMEOUT_MS = 12_000;
+export const QUICKSTATS_ATTEMPTS = 2;      // one bounded retry
+export const QUICKSTATS_RETRY_DELAY_MS = 800;
 export type QuickStatsEnv = { QUICKSTATS_API_KEY?: string };
 
 export type CountResult = { available: true; count: number } | { available: false; reason: string };
@@ -86,4 +88,35 @@ export function parseAcreage(payload: unknown): AcreageRow[] {
       unit: String(row.Unit ?? row.unit_desc ?? ""),
     };
   });
+}
+
+
+/**
+ * Fetch with one bounded retry on transient failures (timeouts / 5xx).
+ * Records nothing itself — the caller owns the usage ledger and counts each
+ * upstream attempt so the ceiling reflects real API calls.
+ */
+export async function fetchWithRetry(
+  url: string,
+  onAttempt: (attempt: number, failed: boolean) => void,
+): Promise<Response> {
+  let lastError: unknown;
+  for (let attempt = 1; attempt <= QUICKSTATS_ATTEMPTS; attempt++) {
+    try {
+      const res = await fetch(url, {
+        cache: "no-store",
+        signal: AbortSignal.timeout(QUICKSTATS_TIMEOUT_MS),
+      });
+      if (res.ok) return res;
+      if (res.status < 500) return res; // client error: retrying cannot help
+      lastError = new Error(`server error ${res.status}`);
+    } catch (err) {
+      lastError = err;
+    }
+    onAttempt(attempt, true);
+    if (attempt < QUICKSTATS_ATTEMPTS) {
+      await new Promise((resolve) => setTimeout(resolve, QUICKSTATS_RETRY_DELAY_MS));
+    }
+  }
+  throw lastError instanceof Error ? lastError : new Error("QuickStats request failed");
 }
