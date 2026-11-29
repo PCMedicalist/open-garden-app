@@ -9,7 +9,8 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "test": "tsx --test tests/**/*.test.ts",
-    "seo:qa": "node scripts/seo-qa.mjs"
+    "seo:qa": "node scripts/seo-qa.mjs",
+    "og:image": "python3 scripts/generate-og-image.py"
   },
   "dependencies": {
     "next": "14.2.35",

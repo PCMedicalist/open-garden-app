@@ -11,6 +11,7 @@ const checks = [
   { name: "Homepage: FAQPage JSON-LD", file: "app/page.tsx", includes: ['"@type": "FAQPage"', '"@type": "Question"', "application/ld+json"] },
   { name: "robots.ts points at sitemap", file: "app/robots.ts", includes: ["sitemap", "disallow"] },
   { name: "sitemap.ts covers all public routes", file: "app/sitemap.ts", includes: ["/research/states", "/hardware/resources", "/outlook"] },
+  { name: "OG image referenced at 1200x630", file: "app/layout.tsx", includes: ["width: 1200", "height: 630"] },
 ];
 
 let failures = 0;
