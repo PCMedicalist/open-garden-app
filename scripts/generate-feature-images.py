@@ -192,5 +192,56 @@ def seasons():
     d.rounded_rectangle((6,6,W-6,H-6),radius=26,outline=LEAF+(255,),width=8)
     out=OUT/"season-comparison.png"; img.convert("RGB").save(out,"PNG",optimize=True); print(out,out.stat().st_size)
 
+
+def journal():
+    W,H=1000,560
+    img=backdrop(W,H,sun=(930,110),leaf=(70,510)); d=ImageDraw.Draw(img,"RGBA")
+    rr(d,(60,70,560,500),26,WHITE+(242,),LEAF+(90,),3)
+    d.text((88,94),"Field notes",font=font(DISPLAY,30),fill=INK)
+    d.text((88,134),"Date-stamped observations",font=font(BODY,17),fill=MOSS)
+    entries=[("Jun 02","Watered Bed 2","12 L"),("Jun 05","First tomato","note"),("Jun 09","Soil at 10 cm","28%")]
+    for i,(dt,what,val) in enumerate(entries):
+        y=186+i*94
+        rr(d,(88,y,532,y+76),16,LEAF_PALE+(255,),LEAF_SOFT+(255,),2)
+        d.ellipse((100,y+20,124,y+44),fill=LEAF+(255,))
+        d.text((140,y+12),dt,font=font(BODY,16),fill=MOSS)
+        d.text((140,y+34),what,font=font(BODY,20),fill=INK)
+        d.text((420,y+26),val,font=font(BODY,18),fill=LEAF_DEEP)
+    d.text((600,110),"Garden",font=font(DISPLAY,54),fill=INK)
+    d.text((600,174),"journal",font=font(DISPLAY,54),fill=LEAF_DEEP)
+    for i,line in enumerate(["Record plantings and watering.","Add observations in your words.","Export everything as JSON.","No account, no upload."]):
+        d.text((604,264+i*38),line,font=font(BODY,22),fill=INK)
+    rr(d,(600,430,930,480),24,LEAF+(255,))
+    d.text((622,440),"Your records stay yours",font=font(BODY,20),fill=WHITE)
+    d.rounded_rectangle((6,6,W-6,H-6),radius=26,outline=LEAF+(255,),width=8)
+    out=OUT/"garden-journal.png"; img.convert("RGB").save(out,"PNG",optimize=True); print(out,out.stat().st_size)
+
+def outlook():
+    W,H=1000,560
+    img=backdrop(W,H,sun=(920,120),leaf=(80,520)); d=ImageDraw.Draw(img,"RGBA")
+    rr(d,(60,80,560,500),26,WHITE+(242,),LEAF+(90,),3)
+    d.text((88,104),"7-day field outlook",font=font(DISPLAY,28),fill=INK)
+    d.text((88,144),"Real forecast days",font=font(BODY,17),fill=MOSS)
+    days=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"]
+    highs=[22,24,19,17,20,23,25]; lows=[12,14,11,9,10,13,15]
+    for i,day in enumerate(days):
+        x=88+i*64
+        rr(d,(x,210,x+52,400),12,LEAF_PALE+(255,),LEAF_SOFT+(255,),2)
+        d.text((x+10,224),day,font=font(BODY,14),fill=MOSS)
+        # simple temperature bars from real-looking illustrative sample (not data)
+        hh=int((highs[i]-10)/15*120); ll=int((lows[i]-5)/15*90)
+        rr(d,(x+18,390-hh,x+34,390),10,LEAF+(230,))
+        rr(d,(x+18,390-ll,x+34,390),10,SUN+(200,))
+        d.text((x+6,412),f"{highs[i]}°",font=font(BODY,14),fill=INK)
+    d.line((80,470,540,470),fill=LEAF_DEEP+(160,),width=3)
+    d.text((600,110),"Field",font=font(DISPLAY,54),fill=INK)
+    d.text((600,174),"outlook",font=font(DISPLAY,54),fill=LEAF_DEEP)
+    for i,line in enumerate(["Seven days of real forecast.","Celsius and Fahrenheit together.","GDD and frost flags you set.","Formulas shown, nothing hidden."]):
+        d.text((604,264+i*38),line,font=font(BODY,22),fill=INK)
+    rr(d,(600,430,950,480),24,SUN_PALE+(255,),SUN+(140,),2)
+    d.text((622,440),"Measured, not invented",font=font(BODY,20),fill=(163,91,18))
+    d.rounded_rectangle((6,6,W-6,H-6),radius=26,outline=LEAF+(255,),width=8)
+    out=OUT/"field-outlook.png"; img.convert("RGB").save(out,"PNG",optimize=True); print(out,out.stat().st_size)
+
 if __name__=="__main__":
-    OUT.mkdir(parents=True,exist_ok=True); planting(); soil(); harvest(); seeds(); seasons()
+    OUT.mkdir(parents=True,exist_ok=True); planting(); soil(); harvest(); seeds(); seasons(); journal(); outlook()

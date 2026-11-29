@@ -14,6 +14,7 @@ const checks = [
   { name: "OG image referenced at 1200x630", file: "app/layout.tsx", includes: ["width: 1200", "height: 630"] },
   { name: "Feature illustrations wired into pages", file: "app/planting/page.tsx", includes: ["planting-calendar.png", "next/image"] },
   { name: "Phase 3 illustration wired", file: "app/harvest/page.tsx", includes: ["harvest-basket.png", "next/image"] },
+  { name: "Homepage image links to tool pages", file: "app/page.tsx", includes: ["/images/garden-journal.png", "/images/planting-calendar.png", "Learn more", "next/image"] },
 ];
 
 let failures = 0;

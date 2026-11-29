@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { absoluteUrl } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -102,18 +103,27 @@ export default function Home() {
       </section>
 
       <section className="mt-12">
-        <h2 className="text-2xl font-bold">Explore</h2>
-        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+        <h2 className="text-2xl font-bold">Explore the tools</h2>
+        <p className="mt-2 text-sm text-[#4d6b52]">Pick a card to see how each tool works. Every one is local-first and evidence-bound.</p>
+        <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {[
-            { href: "/tools", t: "Tools", d: "Live weather lookup and the watering planner." },
-            { href: "/outlook", t: "Seven-day outlook", d: "Growing degree days, frost flags and a rain-versus-need budget from real forecast days." },
-            { href: "/research", t: "Research", d: "Texas 2025–26 data + an all-50-state source picker." },
-            { href: "/hardware", t: "Hardware", d: "Compatible sensor classes mapped to the data contracts." },
-            { href: "/docs", t: "Documentation", d: "Architecture, privacy, quick start and contribution rules." },
+            { href: "/tools", t: "Weather & watering", d: "Live weather by postal code and a transparent demonstration plan.", img: "/images/field-outlook.png", alt: "Seven-day field outlook chart with temperature bars" },
+            { href: "/outlook", t: "Seven-day outlook", d: "Growing degree days, frost flags and a rain-versus-need budget.", img: "/images/field-outlook.png", alt: "Seven-day field outlook illustration" },
+            { href: "/journal", t: "Garden journal", d: "Plantings, observations and a water ledger that stays in your browser.", img: "/images/garden-journal.png", alt: "Field notes card with dated observations" },
+            { href: "/planting", t: "Planting calendar", d: "Your frost dates, your timeline — no invented crop tables.", img: "/images/planting-calendar.png", alt: "Season band and calendar grid with a seedling" },
+            { href: "/moisture", t: "Soil moisture", d: "Sensor readings by depth with honest averages and trends.", img: "/images/soil-depths.png", alt: "Soil depth bands with sensor markers and moisture bars" },
+            { href: "/harvest", t: "Harvest & seasons", d: "Weigh your picks and compare years from your own journal.", img: "/images/harvest-basket.png", alt: "Harvest basket with vegetables" },
+            { href: "/seeds", t: "Seed inventory", d: "Track lots, sources and germination notes — no prices.", img: "/images/seed-inventory.png", alt: "Four seed lot cards" },
+            { href: "/research", t: "Research", d: "All-50-state source picker and cited research notes.", img: "/images/season-comparison.png", alt: "Season comparison bar chart" },
+            { href: "/hardware", t: "Hardware", d: "Sensor classes mapped to the core data contracts.", img: "/images/soil-depths.png", alt: "Soil sensor depth illustration" },
           ].map((x) => (
-            <Link key={x.href} href={x.href} className="card block" style={{ textDecoration: "none" }}>
-              <h3 className="text-lg font-semibold text-[#159447]">{x.t}</h3>
-              <p className="mt-2 text-sm text-[#17361f]/80">{x.d}</p>
+            <Link key={x.href} href={x.href} className="card block overflow-hidden transition-transform hover:-translate-y-1 focus:outline-none focus-visible:ring-4 focus-visible:ring-[#159447]/50" style={{ textDecoration: "none" }}>
+              <Image src={x.img} alt={x.alt} width={1000} height={560} className="h-36 w-full object-cover object-left" />
+              <div className="p-4">
+                <h3 className="text-lg font-semibold text-[#159447]">{x.t}</h3>
+                <p className="mt-1 text-sm text-[#17361f]/80">{x.d}</p>
+                <span className="mt-3 inline-block text-sm font-bold text-[#0e7a3d]">Learn more →</span>
+              </div>
             </Link>
           ))}
         </div>
