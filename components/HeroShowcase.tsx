@@ -12,7 +12,8 @@ const stats = [
 
 export default function HeroShowcase() {
   const frame = useRef<HTMLDivElement>(null);
-  const [offset, setOffset] = useState({ x: 0, y: 0 });
+  const [pointer, setPointer] = useState({ x: 0, y: 0 });
+  const [scroll, setScroll] = useState(0);
   const [reduced, setReduced] = useState(false);
   const [active, setActive] = useState(0);
 
@@ -30,31 +31,62 @@ export default function HeroShowcase() {
     return () => window.clearInterval(id);
   }, [reduced]);
 
+  // Scroll-driven depth: the plant drifts further than the sky as you move down.
+  useEffect(() => {
+    if (reduced) return;
+    let raf = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const box = frame.current?.getBoundingClientRect();
+        if (box) setScroll(Math.max(0, Math.min(1, -box.top / Math.max(1, box.height))));
+      });
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => { window.removeEventListener("scroll", onScroll); cancelAnimationFrame(raf); };
+  }, [reduced]);
+
   function onMove(e: React.PointerEvent<HTMLDivElement>) {
     if (reduced || e.pointerType === "touch") return;
     const box = frame.current?.getBoundingClientRect();
     if (!box) return;
-    const nx = (e.clientX - box.left) / box.width - 0.5;
-    const ny = (e.clientY - box.top) / box.height - 0.5;
-    setOffset({ x: nx * 16, y: ny * 12 }); // subtle — never seasick
+    setPointer({
+      x: (e.clientX - box.left) / box.width - 0.5,
+      y: (e.clientY - box.top) / box.height - 0.5,
+    });
   }
+
+  // Each layer gets its own transform factor — real parallax depth.
+  const layer = (factor: number, scrollFactor: number) =>
+    reduced ? undefined : {
+      transform: `translate3d(${(pointer.x * factor).toFixed(1)}px, ${(pointer.y * factor * 0.7 + scroll * scrollFactor).toFixed(1)}px, 0)`,
+    };
 
   return (
     <section
       ref={frame}
       onPointerMove={onMove}
-      onPointerLeave={() => setOffset({ x: 0, y: 0 })}
+      onPointerLeave={() => setPointer({ x: 0, y: 0 })}
       className="hero hero-showcase relative mt-4 overflow-hidden"
       aria-label="Green Thumb introduction"
     >
-      {/* Art layer — pointer parallax, never on touch or reduced-motion */}
-      <div className="hero-art absolute inset-0" aria-hidden="true"
-        style={{ transform: reduced ? "none" : `translate3d(${offset.x}px, ${offset.y}px, 0) scale(1.04)` }}>
-        <Image src="/images/hero-garden.png" alt="" fill priority sizes="(max-width: 900px) 100vw, 1400px" className="object-cover object-right" />
+      {/* Background: slowest layer */}
+      <div className="hero-layer hero-sky absolute inset-0" aria-hidden="true" style={layer(8, 10)}>
+        <Image src="/images/hero-sky.png" alt="" fill priority sizes="(max-width: 900px) 100vw, 1400px" className="object-cover object-right" />
+      </div>
+      {/* Glass data cards: middle layer, faster than sky */}
+      <div className="hero-layer hero-cards absolute inset-0" aria-hidden="true" style={layer(20, 22)}>
+        <Image src="/images/hero-cards.png" alt="" fill sizes="(max-width: 900px) 100vw, 1400px" className="object-cover object-right" />
+      </div>
+      {/* The plant: foreground, most responsive + a gentle idle sway */}
+      <div className="hero-layer hero-plant absolute inset-0" aria-hidden="true" style={layer(34, 38)}>
+        <div className={`hero-sway ${reduced ? "" : "hero-sway-on"}`}>
+          <Image src="/images/hero-plant.png" alt="" fill sizes="(max-width: 900px) 100vw, 1400px" className="object-cover object-right" />
+        </div>
       </div>
       <div className="hero-veil absolute inset-0" aria-hidden="true" />
 
-      {/* Content layer — calm left column */}
       <div className="relative z-10 grid gap-8 px-2 py-6 md:grid-cols-[minmax(0,1fr)_minmax(0,0.75fr)] md:px-6 md:py-12">
         <div className="max-w-2xl">
           <div className="hero-badge inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold tracking-wide">
@@ -87,12 +119,11 @@ export default function HeroShowcase() {
             ))}
           </div>
         </div>
-        {/* Right column is deliberately airy on desktop — the art is the subject there */}
         <div className="hidden md:block" aria-hidden="true" />
       </div>
 
       <div className="hero-scroll absolute bottom-3 left-1/2 z-10 -translate-x-1/2 text-xs text-[#4d6b52]" aria-hidden="true">
-        <span className="hero-scroll-dot inline-block" /> Explore below
+        <span className="hero-scroll-dot inline-block" /> Scroll to grow
       </div>
     </section>
   );
