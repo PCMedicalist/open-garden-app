@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
+import HeroShowcase from "@/components/HeroShowcase";
 import { absoluteUrl } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -60,22 +61,7 @@ export default function Home() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
     <main>
-      <section className="hero">
-        <p className="label">🌱 Local-first · Evidence-bound</p>
-        <h1 className="mt-4 text-4xl md:text-5xl font-bold">Gardening tools that stay on your machine.</h1>
-        <p className="mt-4 max-w-2xl text-[#17361f]/85">
-          Green Thumb (built on Open Garden OS) turns sensor readings, weather and camera notes into honest plans. Every suggestion cites
-          real inputs. Nothing here waters a plant for you, gives agronomic advice, or phones home.
-        </p>
-        <div className="mt-6 flex flex-wrap gap-3">
-          <Link href="/tools" className="rounded-md bg-[#159447] px-5 py-3 font-semibold text-[#f6fbf4]" style={{ textDecoration: "none" }}>
-            Open the tools →
-          </Link>
-          <Link href="/docs" className="rounded-md border border-[#d98324] px-5 py-3 font-semibold text-[#d98324]" style={{ textDecoration: "none" }}>
-            Read the documentation
-          </Link>
-        </div>
-      </section>
+      <HeroShowcase />
 
       <section className="mt-12">
         <h2 className="text-2xl font-bold">Three tiers, one data model</h2>

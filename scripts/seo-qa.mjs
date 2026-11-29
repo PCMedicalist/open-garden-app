@@ -15,6 +15,7 @@ const checks = [
   { name: "Feature illustrations wired into pages", file: "app/planting/page.tsx", includes: ["planting-calendar.png", "next/image"] },
   { name: "Phase 3 illustration wired", file: "app/harvest/page.tsx", includes: ["harvest-basket.png", "next/image"] },
   { name: "Homepage image links to tool pages", file: "app/page.tsx", includes: ["/images/garden-journal.png", "/images/planting-calendar.png", "Learn more", "next/image"] },
+  { name: "Interactive hero wired", file: "app/page.tsx", includes: ["HeroShowcase"] },
 ];
 
 let failures = 0;

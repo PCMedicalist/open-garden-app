@@ -11,7 +11,7 @@
     "test": "tsx --test tests/**/*.test.ts",
     "seo:qa": "node scripts/seo-qa.mjs",
     "og:image": "python3 scripts/generate-og-image.py",
-    "images:generate": "python3 scripts/generate-feature-images.py && python3 scripts/generate-og-image.py"
+    "images:generate": "python3 scripts/generate-hero.py && python3 scripts/generate-feature-images.py && python3 scripts/generate-og-image.py"
   },
   "dependencies": {
     "next": "14.2.35",
