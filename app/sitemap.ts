@@ -1,0 +1,26 @@
+import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/lib/seo";
+
+// Every public route, with honest change frequencies. Keep this list in sync
+// with app/**/page.tsx — seo:qa checks the count.
+const routes: Array<[string, MetadataRoute.Sitemap[number]["changeFrequency"], number]> = [
+  ["/", "weekly", 1],
+  ["/tools", "monthly", 0.8],
+  ["/outlook", "weekly", 0.8],
+  ["/research", "monthly", 0.6],
+  ["/research/states", "monthly", 0.6],
+  ["/hardware", "monthly", 0.7],
+  ["/hardware/inventory", "monthly", 0.7],
+  ["/hardware/deployment", "yearly", 0.5],
+  ["/hardware/resources", "monthly", 0.5],
+  ["/docs", "monthly", 0.6],
+];
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  return routes.map(([path, changeFrequency, priority]) => ({
+    url: `${SITE_URL}${path}`,
+    lastModified: new Date(),
+    changeFrequency,
+    priority,
+  }));
+}

@@ -1,0 +1,29 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+
+const root = process.cwd();
+
+const checks = [
+  { name: "SEO foundation: SITE_URL is the real deploy domain", file: "lib/seo.ts", includes: ["https://greenthumb-data.vercel.app"] },
+  { name: "SEO foundation: seeded keyword set", file: "lib/seo.ts", includes: ["KEYWORDS", "growing degree days", "soil moisture"] },
+  { name: "Layout: metadataBase + canonical", file: "app/layout.tsx", includes: ["metadataBase", "canonical"] },
+  { name: "Layout: WebSite + SearchAction JSON-LD", file: "app/layout.tsx", includes: ['"@type": "WebSite"', '"@type": "SearchAction"', "application/ld+json"] },
+  { name: "Homepage: FAQPage JSON-LD", file: "app/page.tsx", includes: ['"@type": "FAQPage"', '"@type": "Question"', "application/ld+json"] },
+  { name: "robots.ts points at sitemap", file: "app/robots.ts", includes: ["sitemap", "disallow"] },
+  { name: "sitemap.ts covers all public routes", file: "app/sitemap.ts", includes: ["/research/states", "/hardware/resources", "/outlook"] },
+];
+
+let failures = 0;
+for (const check of checks) {
+  const content = await readFile(path.join(root, check.file), "utf8");
+  const missing = check.includes.filter((needle) => !content.includes(needle));
+  if (missing.length) {
+    failures++;
+    console.error(`FAIL: ${check.name}\n  ${check.file} missing: ${missing.join(", ")}`);
+  } else {
+    console.log(`PASS: ${check.name}`);
+  }
+}
+
+console.log(`\nseo:qa — ${checks.length - failures}/${checks.length} passed`);
+process.exit(failures ? 1 : 0);

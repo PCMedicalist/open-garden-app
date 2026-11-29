@@ -1,9 +1,39 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { absoluteUrl } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Green Thumb — local-first gardening tools",
   description: "Green Thumb: an open-source, evidence-bound gardening assistant for homeowners of every caliber — three tiers, no cloud dependency.",
+  alternates: { canonical: absoluteUrl("/") },
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  name: "Green Thumb — frequently asked questions",
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "Does Green Thumb require an account or API key?",
+      acceptedAnswer: { "@type": "Answer", text: "No. Weather comes from Open-Meteo and postal codes from zippopotam.us; both are public and keyless. An optional USDA NASS QuickStats key enables live state figures, but the core app needs no account or key." },
+    },
+    {
+      "@type": "Question",
+      name: "Does Green Thumb give agronomic advice or control irrigation hardware?",
+      acceptedAnswer: { "@type": "Answer", text: "No. It is informational: calculations are shown with their inputs and are labelled as not agronomic advice. It does not drive pumps or valves; any automation needs a separate, human-reviewed safety layer." },
+    },
+    {
+      "@type": "Question",
+      name: "What does the seven-day field outlook show?",
+      acceptedAnswer: { "@type": "Answer", text: "Seven days of real forecast data with high and low temperature in Celsius and Fahrenheit, growing degree days from grower-set thresholds, frost-risk flags, rain, a simple water-deficit budget, sunshine and wind." },
+    },
+    {
+      "@type": "Question",
+      name: "Is Green Thumb open source?",
+      acceptedAnswer: { "@type": "Answer", text: "Yes. The core library Open Garden OS and the app are Apache-2.0 licensed on GitHub under PCMedicalist. No personal garden data is stored or transmitted." },
+    },
+  ],
 };
 
 const tiers = [
@@ -26,6 +56,8 @@ const tiers = [
 
 export default function Home() {
   return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
     <main>
       <section className="hero">
         <p className="label">🌱 Local-first · Evidence-bound</p>
@@ -87,5 +119,6 @@ export default function Home() {
         </div>
       </section>
     </main>
+    </>
   );
 }

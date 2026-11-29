@@ -1,18 +1,48 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import "./globals.css";
+import {
+  absoluteUrl, DEFAULT_DESCRIPTION, DEFAULT_OG_IMAGE, DEFAULT_TITLE,
+  KEYWORDS, PARENT_BRAND, SITE_NAME, SITE_URL,
+} from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: {
-    default: "Green Thumb",
-    template: "%s | Green Thumb",
-  },
-  description:
-    "Local-first, evidence-bound gardening tools by Open Garden OS. Weather-aware plans, research notes, and a tiered path for homeowners of every caliber.",
+  metadataBase: new URL(SITE_URL),
+  title: { default: DEFAULT_TITLE, template: `%s | ${SITE_NAME}` },
+  description: DEFAULT_DESCRIPTION,
+  keywords: KEYWORDS,
+  category: "education",
+  alternates: { canonical: absoluteUrl("/") },
   openGraph: {
-    title: "Green Thumb — Open Garden OS",
-    description: "Local-first, evidence-bound gardening tools.",
     type: "website",
+    locale: "en_US",
+    url: absoluteUrl("/"),
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    siteName: SITE_NAME,
+    images: [{ url: absoluteUrl(DEFAULT_OG_IMAGE), width: 1200, height: 630, alt: SITE_NAME }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+  },
+  robots: { index: true, follow: true },
+};
+
+const webSiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: SITE_NAME,
+  alternateName: PARENT_BRAND,
+  url: SITE_URL,
+  description: DEFAULT_DESCRIPTION,
+  inLanguage: "en-US",
+  publisher: { "@type": "Organization", name: PARENT_BRAND, url: "https://github.com/PCMedicalist/open-garden-os" },
+  potentialAction: {
+    "@type": "SearchAction",
+    target: { "@type": "EntryPoint", urlTemplate: `${SITE_URL}/tools?zip={search_term_string}` },
+    "query-input": "required name=search_term_string",
   },
 };
 
@@ -45,6 +75,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <body>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webSiteSchema) }} />
         <header className="sticky top-0 z-50 border-b border-[#159447]/20 bg-[#f2f9ee]/90 backdrop-blur-md">
           <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-3 md:px-6 md:py-4">
             <Link href="/" className="flex items-center gap-2 text-lg font-extrabold tracking-tight text-[#0e7a3d] no-underline">
