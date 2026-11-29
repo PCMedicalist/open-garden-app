@@ -2,7 +2,10 @@
 
 This web app is designed to need no account and keep no garden data.
 
-- **No storage**: nothing you type is saved to a server, cookie, or local database.
+- **No server storage**: nothing you type is sent to a server, cookie, or remote database.
+- **Optional local journal**: if you use the garden journal, your entries are saved in this browser's
+  `localStorage` under `green-thumb-journal-v1`. They never leave the device, you can export them as
+  JSON, and "Clear all" deletes them. Clearing site data also removes them.
 - **Two outbound requests at most**: if you enter a ZIP code, it goes to zippopotam.us to resolve coordinates, then those coordinates go to Open-Meteo for weather (the 7-day outlook requests seven daily fields in the same single call). If you enter coordinates directly, only Open-Meteo is called. No sensor values, camera images, or identity are included.
 - **No analytics of your inputs**: framework-level page analytics may record page views, not your coordinates or moisture values.
 - **Round coordinates** to your city (~0.01°) if you prefer, or enter weather manually using the core library instead.

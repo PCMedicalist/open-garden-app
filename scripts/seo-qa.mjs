@@ -10,7 +10,7 @@ const checks = [
   { name: "Layout: WebSite + SearchAction JSON-LD", file: "app/layout.tsx", includes: ['"@type": "WebSite"', '"@type": "SearchAction"', "application/ld+json"] },
   { name: "Homepage: FAQPage JSON-LD", file: "app/page.tsx", includes: ['"@type": "FAQPage"', '"@type": "Question"', "application/ld+json"] },
   { name: "robots.ts points at sitemap", file: "app/robots.ts", includes: ["sitemap", "disallow"] },
-  { name: "sitemap.ts covers all public routes", file: "app/sitemap.ts", includes: ["/research/states", "/hardware/resources", "/outlook"] },
+  { name: "sitemap.ts covers all public routes", file: "app/sitemap.ts", includes: ["/research/states", "/hardware/resources", "/outlook", "/journal"] },
   { name: "OG image referenced at 1200x630", file: "app/layout.tsx", includes: ["width: 1200", "height: 630"] },
 ];
 

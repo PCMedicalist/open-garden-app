@@ -122,7 +122,8 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) for the formal version.
 
 - ZIP → `zippopotam.us`; resolved coordinates → `open-meteo.com`. That's the entire network footprint.
 - No sensor values, camera images, or identity are sent anywhere.
-- Nothing is stored — no cookies, no database, no local profile.
+- Nothing is sent or stored on a server — no cookies, no database, no account. The optional garden
+  journal saves entries only in your browser's local storage and exports as JSON.
 - Details: [PRIVACY.md](PRIVACY.md)
 
 ---
