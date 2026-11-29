@@ -127,5 +127,70 @@ def soil():
     d.rounded_rectangle((6,6,W-6,H-6),radius=26,outline=LEAF+(255,),width=8)
     out=OUT/"soil-depths.png"; img.convert("RGB").save(out,"PNG",optimize=True); print(out,out.stat().st_size)
 
+
+def harvest():
+    W,H=1000,560
+    img=backdrop(W,H,sun=(930,110),leaf=(70,520)); d=ImageDraw.Draw(img,"RGBA")
+    # basket left
+    x0,y0=80,300; bw,bh=390,210
+    d.rounded_rectangle((x0-8,y0-8,x0+bw+8,y0+bh+8),radius=28,fill=(163,91,18,18))
+    rr(d,(x0,y0,x0+bw,y0+bh),26,(196,150,92,255),(163,91,18,255),4)
+    # weave lines
+    for i in range(1,7):
+        d.line((x0+i*bw/7,y0,x0+i*bw/7,y0+bh),fill=(163,91,18,70),width=2)
+    for j in range(1,5):
+        d.line((x0,y0+j*bh/5,x0+bw,y0+j*bh/5),fill=(163,91,18,70),width=2)
+    # vegetables peeking out
+    for cx,col,r in [(x0+60,(200,52,58),44),(x0+145,(21,148,71),52),(x0+235,(217,131,36),46),(x0+315,(14,122,61),50)]:
+        d.ellipse((cx-r,y0-r*0.6,cx+r,y0+r*1.2),fill=col+(255,))
+        d.ellipse((cx-r//2,y0-r*1.1,cx+r//2,y0-r*0.2),fill=LEAF+(255,))
+    d.text((570,120),"Harvest",font=font(DISPLAY,54),fill=INK)
+    d.text((570,184),"recorder",font=font(DISPLAY,54),fill=LEAF_DEEP)
+    for i,line in enumerate(["Weigh what you actually picked.","Yield per area only when you","recorded the area yourself.","Season totals from your journal."]):
+        d.text((574,274+i*38),line,font=font(BODY,22),fill=INK)
+    rr(d,(570,440,920,490),24,LEAF+(255,))
+    d.text((592,450),"Measured, not guessed",font=font(BODY,20),fill=WHITE)
+    d.rounded_rectangle((6,6,W-6,H-6),radius=26,outline=LEAF+(255,),width=8)
+    out=OUT/"harvest-basket.png"; img.convert("RGB").save(out,"PNG",optimize=True); print(out,out.stat().st_size)
+
+def seeds():
+    W,H=1000,560
+    img=backdrop(W,H,sun=(900,100),leaf=(90,540)); d=ImageDraw.Draw(img,"RGBA")
+    # seed tin grid left
+    cols=[SUN_PALE,LEAF_SOFT,(255,246,228),LEAF_PALE]
+    for i in range(4):
+        x=70+(i%2)*220; y=120+(i//2)*210
+        rr(d,(x,y,x+190,y+170),20,cols[i]+(255,),LEAF+(110,),3)
+        d.ellipse((x+62,y+36,x+128,y+102),fill=LEAF+(220,))
+        d.text((x+20,y+120),f"Lot {i+1:02d}",font=font(BODY,18),fill=INK)
+    d.text((560,120),"Seed",font=font(DISPLAY,54),fill=INK)
+    d.text((560,184),"inventory",font=font(DISPLAY,54),fill=LEAF_DEEP)
+    for i,line in enumerate(["Track lots, sources and notes.","No prices, no affiliate links.","Your own germination records.","Local only, exportable JSON."]):
+        d.text((564,274+i*38),line,font=font(BODY,22),fill=INK)
+    rr(d,(560,440,920,490),24,SUN_PALE+(255,),SUN+(140,),2)
+    d.text((582,450),"Know what you planted",font=font(BODY,20),fill=(163,91,18))
+    d.rounded_rectangle((6,6,W-6,H-6),radius=26,outline=LEAF+(255,),width=8)
+    out=OUT/"seed-inventory.png"; img.convert("RGB").save(out,"PNG",optimize=True); print(out,out.stat().st_size)
+
+def seasons():
+    W,H=1000,560
+    img=backdrop(W,H,sun=(940,90),leaf=(60,530)); d=ImageDraw.Draw(img,"RGBA")
+    # chart card left
+    rr(d,(60,80,560,500),26,WHITE+(240,),LEAF+(90,),3)
+    d.text((88,104),"Your seasons, side by side",font=font(DISPLAY,28),fill=INK)
+    base=430; xs=[140,270,400]; heights=[110,180,145]; labels=["2024","2025","2026"]
+    for x,h,lab in zip(xs,heights,labels):
+        rr(d,(x-32,base-h,x+32,base),14,LEAF+(230,))
+        d.text((x-18,base+12),lab,font=font(BODY,18),fill=MOSS)
+    d.line((80,base,540,base),fill=LEAF_DEEP+(180,),width=3)
+    d.text((580,110),"Season",font=font(DISPLAY,54),fill=INK)
+    d.text((580,174),"comparison",font=font(DISPLAY,54),fill=LEAF_DEEP)
+    for i,line in enumerate(["Compare years from journal data.","Only real records are counted.","No missing year is invented.","Water, notes and counts per year."]):
+        d.text((584,264+i*38),line,font=font(BODY,22),fill=INK)
+    rr(d,(580,430,930,480),24,LEAF+(255,))
+    d.text((602,440),"Review, then improve",font=font(BODY,20),fill=WHITE)
+    d.rounded_rectangle((6,6,W-6,H-6),radius=26,outline=LEAF+(255,),width=8)
+    out=OUT/"season-comparison.png"; img.convert("RGB").save(out,"PNG",optimize=True); print(out,out.stat().st_size)
+
 if __name__=="__main__":
-    OUT.mkdir(parents=True,exist_ok=True); planting(); soil()
+    OUT.mkdir(parents=True,exist_ok=True); planting(); soil(); harvest(); seeds(); seasons()

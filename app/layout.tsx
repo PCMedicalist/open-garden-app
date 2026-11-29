@@ -61,6 +61,8 @@ const nav = [
   { href: "/journal", label: "Journal", icon: "📓" },
   { href: "/planting", label: "Planting", icon: "📅" },
   { href: "/moisture", label: "Moisture", icon: "💧" },
+  { href: "/harvest", label: "Harvest", icon: "🧺" },
+  { href: "/seeds", label: "Seeds", icon: "🌱" },
   { href: "/research", label: "Research", icon: "📚" },
   { href: "/hardware", label: "Hardware", icon: "🔌" },
   { href: "/docs", label: "Docs", icon: "📖" },
@@ -69,12 +71,9 @@ const nav = [
 const tabs = [
   { href: "/", label: "Home", icon: "🏠" },
   { href: "/tools", label: "Tools", icon: "🛠️" },
-  { href: "/outlook", label: "Outlook", icon: "📈" },
   { href: "/journal", label: "Journal", icon: "📓" },
-  { href: "/planting", label: "Planting", icon: "📅" },
-  { href: "/moisture", label: "Moisture", icon: "💧" },
+  { href: "/harvest", label: "Harvest", icon: "🧺" },
   { href: "/research", label: "Research", icon: "📚" },
-  { href: "/docs", label: "Docs", icon: "📖" },
 ];
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -104,7 +103,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Mini-app bottom tabs — phones only */}
         <nav className="fixed inset-x-0 bottom-0 z-50 border-t border-[#159447]/20 bg-[#ffffff]/95 backdrop-blur-md md:hidden"
           aria-label="Mobile">
-          <div className="mx-auto grid max-w-lg grid-cols-8">
+          <div className="mx-auto grid max-w-lg grid-cols-5">
             {tabs.map((t) => (
               <Link key={t.href} href={t.href}
                 className="flex min-h-[60px] flex-col items-center justify-center gap-0.5 text-[11px] font-semibold text-[#4d6b52] no-underline active:bg-[#e3f1dc]">
