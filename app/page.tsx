@@ -99,7 +99,7 @@ export default function Home() {
             { href: "/planting", t: "Planting calendar", d: "Your frost dates, your timeline — no invented crop tables.", img: "/images/planting-calendar.png", alt: "Season band and calendar grid with a seedling" },
             { href: "/moisture", t: "Soil moisture", d: "Sensor readings by depth with honest averages and trends.", img: "/images/soil-depths.png", alt: "Soil depth bands with sensor markers and moisture bars" },
             { href: "/harvest", t: "Harvest & seasons", d: "Weigh your picks and compare years from your own journal.", img: "/images/harvest-basket.png", alt: "Harvest basket with vegetables" },
-            { href: "/seeds", t: "Seed inventory", d: "Track lots, sources and germination notes — no prices.", img: "/images/seed-inventory.png", alt: "Four seed lot cards" },
+            { href: "/costs", t: "Input costs", d: "Your costs, your units — cost per harvest, nothing transmitted.", img: "/images/harvest-basket.png", alt: "Harvest basket illustration" },
             { href: "/observations", t: "Observation log", d: "Record symptoms and counts — never a diagnosis or treatment.", img: "/images/field-outlook.png", alt: "Field observation illustration" },
             { href: "/hardware/setup", t: "Hardware setup", d: "An interactive, grounded sensor calibration checklist.", img: "/images/soil-depths.png", alt: "Soil sensor depth illustration" },
           ].map((x) => (

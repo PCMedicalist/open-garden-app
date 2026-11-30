@@ -63,6 +63,7 @@ const nav = [
   { href: "/moisture", label: "Moisture", icon: "💧" },
   { href: "/observations", label: "Observations", icon: "🔎" },
   { href: "/harvest", label: "Harvest", icon: "🧺" },
+  { href: "/costs", label: "Costs", icon: "💰" },
   { href: "/seeds", label: "Seeds", icon: "🌱" },
   { href: "/research", label: "Research", icon: "📚" },
   { href: "/hardware", label: "Hardware", icon: "🔌" },

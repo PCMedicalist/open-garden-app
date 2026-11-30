@@ -26,7 +26,6 @@ export default function HarvestAndSeasons() {
         return typeof e.id === "string" && typeof e.at === "string" && typeof e.kind === "string" && typeof e.crop === "string" && typeof e.note === "string";
       }, "journal");
       setYears(seasonComparison(journal));
-      setYieldRows(yearlyYield(harvests));
     } catch { setError("Saved data could not be read — start again."); }
   }, []);
 
