@@ -12,6 +12,8 @@ export type JournalEntry = {
   note: string;
   amountLitres?: number;   // watering/harvest only; never invented
   areaSquareMetres?: number; // optional, for honest yield-per-area math
+  waterIntent?: "planned" | "actual"; // watering only — was it a plan or what happened
+  waterReason?: string;    // grower's own reason, never generated
 };
 
 export const KINDS: JournalKind[] = ["planting", "observation", "watering", "harvest", "note"];
@@ -26,6 +28,8 @@ export function isEntry(v: unknown): v is JournalEntry {
   if (typeof e.crop !== "string" || typeof e.note !== "string") return false;
   if (e.amountLitres !== undefined && (typeof e.amountLitres !== "number" || !Number.isFinite(e.amountLitres) || e.amountLitres < 0)) return false;
   if (e.areaSquareMetres !== undefined && (typeof e.areaSquareMetres !== "number" || !Number.isFinite(e.areaSquareMetres) || e.areaSquareMetres <= 0)) return false;
+  if (e.waterIntent !== undefined && e.waterIntent !== "planned" && e.waterIntent !== "actual") return false;
+  if (e.waterReason !== undefined && typeof e.waterReason !== "string") return false;
   return true;
 }
 

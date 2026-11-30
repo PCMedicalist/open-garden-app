@@ -5,6 +5,7 @@ import {
   exportJournal, importJournal, journalStats, KINDS, makeId, parseJournal, sortNewest,
   STORAGE_KEY, type JournalEntry, type JournalKind,
 } from "@/lib/journal";
+import { waterSummary, weeklyWaterTotals } from "@/lib/water-ledger";
 
 const KIND_LABELS: Record<JournalKind, string> = {
   planting: "Planting", observation: "Observation", watering: "Watering", harvest: "Harvest", note: "Note",
@@ -18,6 +19,8 @@ export default function GardenJournal() {
   const [crop, setCrop] = useState("");
   const [note, setNote] = useState("");
   const [amount, setAmount] = useState("");
+  const [intent, setIntent] = useState<"planned" | "actual">("actual");
+  const [reason, setReason] = useState("");
   const fileRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -43,9 +46,10 @@ export default function GardenJournal() {
       ...((kind === "watering" || kind === "harvest") && amount.trim()
         ? { amountLitres: Math.max(0, Number(amount) || 0) }
         : {}),
+      ...(kind === "watering" ? { waterIntent: intent, ...(reason.trim() ? { waterReason: reason.trim() } : {}) } : {}),
     };
     persist([entry, ...entries]);
-    setCrop(""); setNote(""); setAmount(""); setError("");
+    setCrop(""); setNote(""); setAmount(""); setReason(""); setError("");
   }
 
   function download() {
@@ -67,6 +71,8 @@ export default function GardenJournal() {
   }
 
   const stats = useMemo(() => journalStats(entries), [entries]);
+  const water = useMemo(() => waterSummary(entries), [entries]);
+  const weeks = useMemo(() => weeklyWaterTotals(entries), [entries]);
 
   return (
     <div className="mt-8 card">
@@ -97,7 +103,18 @@ export default function GardenJournal() {
           <textarea className="mt-1 w-full rounded bg-white border border-[#17361f]/30 p-2" rows={2} value={note} onChange={(e) => setNote(e.target.value)} placeholder="e.g. Watered at the base after a dry week" /></label>
         {(kind === "watering" || kind === "harvest") && (
           <label className="text-sm"><span className="block text-[#4d6b52]">Litres applied (optional, enter your own)</span>
-            <input type="number" min="0" step="0.5" className="mt-1 w-full rounded bg-white border border-[#17361f]/30 p-2" value={amount} onChange={(e) => setAmount(e.target.value)} /></label>
+            <input type="number" min="0" step="any" className="mt-1 w-full rounded bg-white border border-[#17361f]/30 p-2" value={amount} onChange={(e) => setAmount(e.target.value)} /></label>
+        )}
+        {kind === "watering" && (
+          <>
+            <label className="text-sm"><span className="block text-[#4d6b52]">Was this planned or actual?</span>
+              <select className="mt-1 w-full rounded bg-white border border-[#17361f]/30 p-2" value={intent} onChange={(e) => setIntent(e.target.value as "planned" | "actual")}>
+                <option value="actual">Actual — it happened</option>
+                <option value="planned">Planned — a plan only</option>
+              </select></label>
+            <label className="text-sm"><span className="block text-[#4d6b52]">Your reason (optional)</span>
+              <input className="mt-1 w-full rounded bg-white border border-[#17361f]/30 p-2" value={reason} onChange={(e) => setReason(e.target.value)} placeholder="e.g. dry week, new seedlings" /></label>
+          </>
         )}
         <div className="flex items-end">
           <button type="submit" className="rounded-lg bg-[#159447] px-5 py-2 text-sm font-bold text-white hover:bg-[#0e7a3d]">Add record</button>
@@ -112,6 +129,30 @@ export default function GardenJournal() {
         <div className="rounded border border-[#159447]/20 p-3"><span className="block text-[#4d6b52]">Harvests</span><strong>{stats.harvestCount}</strong></div>
       </div>
 
+
+      <div className="mt-6 rounded-lg border border-[#159447]/25 bg-[#eef7e9] p-4">
+        <h3 className="font-bold">Water-use ledger</h3>
+        <p className="mt-1 text-xs text-[#4d6b52]">
+          Weekly totals come only from litres you recorded. Planned and actual water are never mixed into one figure.
+        </p>
+        <div className="mt-3 grid grid-cols-2 gap-3 text-sm md:grid-cols-4">
+          <div><span className="block text-[#4d6b52]">Planned</span><strong>{water.totalPlanned} L</strong></div>
+          <div><span className="block text-[#4d6b52]">Actual</span><strong>{water.totalActual} L</strong></div>
+          <div><span className="block text-[#4d6b52]">Weeks with records</span><strong>{water.weeks}</strong></div>
+          <div><span className="block text-[#4d6b52]">Water entries</span><strong>{water.entries}</strong></div>
+        </div>
+        {Object.keys(water.reasonCounts).length > 0 && (
+          <p className="mt-3 text-xs text-[#4d6b52]">Your reasons: {Object.entries(water.reasonCounts).map(([r, n]) => `${r} (${n})`).join(", ")}</p>
+        )}
+        {weeks.length > 0 && (
+          <div className="mt-4 overflow-x-auto">
+            <table><thead><tr><th>Week starting</th><th>Planned</th><th>Actual</th><th>Entries</th></tr></thead>
+              <tbody>{weeks.map((w) => <tr key={w.week}><td>{w.weekStart} <span className="text-[#4d6b52]">({w.week})</span></td><td>{w.plannedLitres} L</td><td>{w.actualLitres} L</td><td>{w.entries}</td></tr>)}</tbody>
+            </table>
+          </div>
+        )}
+      </div>
+
       <div className="mt-4 flex flex-wrap gap-3 text-sm">
         <button onClick={download} disabled={!entries.length} className="rounded-lg border-2 border-[#159447]/60 px-4 py-2 font-bold text-[#0e7a3d] disabled:opacity-40">Export JSON</button>
         <button onClick={() => fileRef.current?.click()} className="rounded-lg border-2 border-[#d98324]/60 px-4 py-2 font-bold text-[#a35b12]">Import JSON</button>
@@ -121,7 +162,7 @@ export default function GardenJournal() {
 
       <div className="mt-5 overflow-x-auto">
         <table>
-          <thead><tr><th>Date and time</th><th>Type</th><th>Crop or bed</th><th>Note</th><th>Litres</th><th /></tr></thead>
+          <thead><tr><th>Date and time</th><th>Type</th><th>Crop or bed</th><th>Note</th><th>Litres</th><th>Intent</th><th /></tr></thead>
           <tbody>{sortNewest(entries).map((e) => (
             <tr key={e.id}>
               <td className="whitespace-nowrap">{new Date(e.at).toLocaleString()}</td>
@@ -129,6 +170,7 @@ export default function GardenJournal() {
               <td>{e.crop}</td>
               <td>{e.note}</td>
               <td>{e.amountLitres ?? "—"}</td>
+              <td>{e.kind === "watering" ? (e.waterIntent === "planned" ? "planned" : "actual") : "—"}</td>
               <td><button className="text-[#c2413a] underline" onClick={() => persist(entries.filter((x) => x.id !== e.id))}>Delete</button></td>
             </tr>
           ))}</tbody>

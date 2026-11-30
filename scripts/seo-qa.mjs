@@ -16,6 +16,7 @@ const checks = [
   { name: "Phase 3 illustration wired", file: "app/harvest/page.tsx", includes: ["harvest-basket.png", "next/image"] },
   { name: "Homepage image links to tool pages", file: "app/page.tsx", includes: ["/images/garden-journal.png", "/images/planting-calendar.png", "Learn more", "next/image"] },
   { name: "Interactive hero wired", file: "app/page.tsx", includes: ["HeroShowcase"] },
+  { name: "Water ledger helper present", file: "lib/water-ledger.ts", includes: ["weeklyWaterTotals", "plannedLitres", "actualLitres"] },
 ];
 
 let failures = 0;
