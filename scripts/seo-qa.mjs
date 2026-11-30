@@ -17,6 +17,7 @@ const checks = [
   { name: "Homepage image links to tool pages", file: "app/page.tsx", includes: ["/images/garden-journal.png", "/images/planting-calendar.png", "Learn more", "next/image"] },
   { name: "Interactive hero wired", file: "app/page.tsx", includes: ["HeroShowcase"] },
   { name: "Water ledger helper present", file: "lib/water-ledger.ts", includes: ["weeklyWaterTotals", "plannedLitres", "actualLitres"] },
+  { name: "Season chart is data-driven", file: "components/SeasonChart.tsx", includes: ["aria-label", "YearYield"] },
 ];
 
 let failures = 0;

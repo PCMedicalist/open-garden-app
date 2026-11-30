@@ -2,7 +2,7 @@ import { test } from "node:test";
 import * as assert from "node:assert/strict";
 import type { JournalEntry } from "../lib/journal";
 import {
-  exportRecords, harvestStats, isHarvest, isSeedLot, parseList, seasonComparison,
+  exportRecords, harvestStats, isHarvest, isSeedLot, parseList, seasonComparison, yearlyYield,
   type HarvestRecord,
 } from "../lib/season";
 
@@ -57,4 +57,15 @@ test("seed lots validate and round-trip with a real export time", () => {
   const doc = JSON.parse(exportRecords([lot], "green-thumb-seeds-v1", () => new Date("2026-11-28T00:00:00Z")));
   assert.equal(doc.schema, "green-thumb-seeds-v1");
   assert.equal(doc.exportedAt, "2026-11-28T00:00:00.000Z");
+});
+
+test("yearly yield only reports a ratio when every harvest that year has area", () => {
+  const yr = yearlyYield([
+    { id: "a", at: "2025-07-01T00:00:00Z", crop: "Tomato", bed: "", note: "", weightKg: 10, areaSquareMetres: 2 },
+    { id: "b", at: "2025-07-02T00:00:00Z", crop: "Tomato", bed: "", note: "", weightKg: 5, areaSquareMetres: 2 },
+    { id: "c", at: "2026-07-01T00:00:00Z", crop: "Tomato", bed: "", note: "", weightKg: 8 },
+  ]);
+  assert.equal(yr.length, 2);
+  assert.deepEqual(yr[0], { year: 2025, totalKg: 15, areaRecords: 2, harvests: 2, kgPerSquareMetre: 3.75 });
+  assert.deepEqual(yr[1], { year: 2026, totalKg: 8, areaRecords: 0, harvests: 1, kgPerSquareMetre: null });
 });

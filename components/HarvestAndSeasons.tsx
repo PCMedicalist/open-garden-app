@@ -5,12 +5,14 @@ import type { JournalEntry } from "@/lib/journal";
 import { STORAGE_KEY } from "@/lib/journal";
 import {
   exportRecords, harvestStats, isHarvest, parseList, seasonComparison,
-  HARVEST_KEY, type HarvestRecord,
+  HARVEST_KEY, yearlyYield, type HarvestRecord,
 } from "@/lib/season";
+import SeasonChart from "@/components/SeasonChart";
 
 export default function HarvestAndSeasons() {
   const [harvests, setHarvests] = useState<HarvestRecord[]>([]);
   const [years, setYears] = useState<ReturnType<typeof seasonComparison>>([]);
+  const [yieldRows, setYieldRows] = useState<ReturnType<typeof yearlyYield>>([]);
   const [error, setError] = useState("");
   const [form, setForm] = useState({ crop: "", bed: "", weightKg: "", count: "", area: "", note: "" });
   const fileRef = useRef<HTMLInputElement>(null);
@@ -24,8 +26,11 @@ export default function HarvestAndSeasons() {
         return typeof e.id === "string" && typeof e.at === "string" && typeof e.kind === "string" && typeof e.crop === "string" && typeof e.note === "string";
       }, "journal");
       setYears(seasonComparison(journal));
+      setYieldRows(yearlyYield(harvests));
     } catch { setError("Saved data could not be read — start again."); }
   }, []);
+
+  useEffect(() => { setYieldRows(yearlyYield(harvests)); }, [harvests]);
 
   function persist(next: HarvestRecord[]) {
     setHarvests(next);
@@ -100,6 +105,14 @@ export default function HarvestAndSeasons() {
           <tbody>{years.map((y) => <tr key={y.year}><td>{y.year}</td><td>{y.entries}</td><td>{y.waterings}</td><td>{y.litres}</td><td>{y.observations}</td></tr>)}</tbody>
         </table></div>
       ) : <p className="mt-3 text-sm text-[#4d6b52]">Add entries in the garden journal to see year-by-year comparisons here.</p>}
+
+      <SeasonChart data={yieldRows} />
+      {yieldRows.length > 0 && (
+        <div className="mt-4 overflow-x-auto"><table>
+          <thead><tr><th>Year</th><th>Harvests</th><th>Total kg</th><th>Harvests with area</th><th>Yield per m²</th></tr></thead>
+          <tbody>{yieldRows.map((y) => <tr key={y.year}><td>{y.year}</td><td>{y.harvests}</td><td>{y.totalKg}</td><td>{y.areaRecords}/{y.harvests}</td><td>{y.kgPerSquareMetre === null ? "not recorded" : `${y.kgPerSquareMetre.toFixed(2)} kg/m²`}</td></tr>)}</tbody>
+        </table></div>
+      )}
 
       <div className="mt-5 flex flex-wrap gap-3 text-sm">
         <button onClick={() => { const blob = new Blob([exportRecords(harvests, "green-thumb-harvest-v1")], { type: "application/json" }); const url = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = url; a.download = "green-thumb-harvests.json"; a.click(); URL.revokeObjectURL(url); }} disabled={!harvests.length} className="rounded-lg border-2 border-[#159447]/60 px-4 py-2 font-bold text-[#0e7a3d] disabled:opacity-40">Export JSON</button>

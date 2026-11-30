@@ -117,3 +117,36 @@ export function seasonComparison(entries: JournalEntry[]): SeasonRow[] {
     return { year, entries: s.total, waterings: s.byKind.watering, litres: s.waterLitres, observations: s.byKind.observation };
   });
 }
+
+// ---- Phase B: cross-year yield comparison --------------------------------
+export type YearYield = {
+  year: number;
+  totalKg: number;
+  areaRecords: number;
+  harvests: number;
+  kgPerSquareMetre: number | null; // null unless EVERY harvest for that year has an area
+};
+
+/**
+ * Cross-year yield from the HARVEST records. A year only appears if it has at
+ * least one real harvest; a yield ratio only appears if every harvest that year
+ * recorded an area. No interpolation, no estimates, no derived weights.
+ */
+export function yearlyYield(harvests: HarvestRecord[]): YearYield[] {
+  const byYear = new Map<number, HarvestRecord[]>();
+  for (const h of harvests) {
+    const y = new Date(h.at).getUTCFullYear();
+    if (Number.isNaN(y)) continue;
+    const list = byYear.get(y) ?? [];
+    list.push(h); byYear.set(y, list);
+  }
+  return [...byYear.entries()].map(([year, list]) => {
+    const totalKg = list.reduce((sum, r) => sum + (Number.isFinite(r.weightKg) ? r.weightKg : 0), 0);
+    const areaRecords = list.filter((r) => r.areaSquareMetres !== undefined).length;
+    const totalArea = list.reduce((s, r) => s + (r.areaSquareMetres ?? 0), 0);
+    return {
+      year, totalKg, areaRecords, harvests: list.length,
+      kgPerSquareMetre: areaRecords === list.length && totalArea > 0 ? totalKg / totalArea : null,
+    };
+  }).sort((a, b) => a.year - b.year);
+}
