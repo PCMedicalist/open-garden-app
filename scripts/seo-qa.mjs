@@ -22,6 +22,7 @@ const checks = [
   { name: "Observation log is non-diagnostic", file: "lib/observations.ts", includes: ["Not a diagnosis", "validateObservation", "OBS_KEY"] },
   { name: "Cost tracker is local and currency-neutral", file: "lib/costs.ts", includes: ["costPerHarvest", "no financial data leaves", "COST_KEY"] },
   { name: "Unified data envelope wired", file: "lib/garden-data.ts", includes: ["SCHEMA", "mergeEnvelope", "migrateLegacy"] },
+  { name: "Folder backup wired", file: "components/DataPortability.tsx", includes: ["showDirectoryPicker", "backupToFolder", "restoreFromFolder"] },
 ];
 
 let failures = 0;

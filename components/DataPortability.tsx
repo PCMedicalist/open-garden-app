@@ -5,6 +5,15 @@ import {
   DATA_KEY, SCHEMA, emptyCollections, mergeEnvelope, migrateLegacy, parseEnvelope, serializeEnvelope,
   totalRecords, type Envelope,
 } from "@/lib/garden-data";
+import { archiveFilename, backupFilename, canUseFolderSync } from "@/lib/folder-sync";
+
+type DirHandle = {
+  name: string;
+  getFileHandle: (name: string, opts?: { create?: boolean }) => Promise<{
+    getFile: () => Promise<File>;
+    createWritable: () => Promise<{ write: (data: string) => Promise<void>; close: () => Promise<void> }>;
+  }>;
+};
 
 export default function DataPortability() {
   const [current, setCurrent] = useState<Envelope | null>(null);
@@ -16,8 +25,13 @@ export default function DataPortability() {
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const fileRef = useRef<HTMLInputElement>(null);
+  const dirRef = useRef<DirHandle | null>(null);
+  const [folderName, setFolderName] = useState("");
+  const [folderSupported, setFolderSupported] = useState<boolean | null>(null);
 
   useEffect(() => {
+    const has = typeof window !== "undefined" && "showDirectoryPicker" in window;
+    setFolderSupported(canUseFolderSync(has));
     try {
       const raw = localStorage.getItem(DATA_KEY);
       if (raw) {
@@ -63,6 +77,49 @@ export default function DataPortability() {
     setNotice(`Applied: ${preview.added} new record(s), ${preview.skippedIdentical} identical skipped, ${preview.conflicts.length} conflict(s). Original per-tool records were left untouched.`);
     setPreview(null);
     setError("");
+  }
+
+  async function connectFolder() {
+    setError("");
+    try {
+      // Capability is checked at runtime; the API is not in the TS DOM lib here.
+      const picker = (window as unknown as { showDirectoryPicker?: () => Promise<DirHandle> }).showDirectoryPicker;
+      if (!picker) { setError("This browser does not support folder access. Use Export/Import, or use Chrome/Edge with a Google Drive desktop-sync folder."); return; }
+      const handle = await picker();
+      dirRef.current = handle; setFolderName(handle.name);
+      setNotice(`Connected to folder "${handle.name}". Nothing is written until you choose Back up or Restore.`);
+    } catch (e) { setError(e instanceof Error ? e.message : "Folder access was cancelled"); }
+  }
+
+  async function backupToFolder() {
+    if (!current) return;
+    if (!dirRef.current) { setError("Connect a folder first."); return; }
+    setError("");
+    try {
+      const file = await dirRef.current.getFileHandle(backupFilename(), { create: true });
+      const writable = await file.createWritable();
+      await writable.write(serializeEnvelope(current));
+      await writable.close();
+      const archive = await dirRef.current.getFileHandle(archiveFilename(current), { create: true });
+      const aw = await archive.createWritable();
+      await aw.write(serializeEnvelope(current));
+      await aw.close();
+      setNotice(`Backed up ${totalRecords(current)} record(s) to "${folderName}" as ${backupFilename()} and a dated archive.`);
+    } catch (e) { setError(e instanceof Error ? e.message : "Backup failed"); }
+  }
+
+  async function restoreFromFolder() {
+    setError(""); setPreview(null);
+    try {
+      if (!dirRef.current) { setError("Connect a folder first."); return; }
+      const file = await dirRef.current.getFileHandle(backupFilename());
+      const text = await (await file.getFile()).text();
+      const incoming = parseEnvelope(text);
+      const base = current ?? { schema: SCHEMA, exportedAt: new Date().toISOString(), note: "", data: emptyCollections() } as Envelope;
+      const result = mergeEnvelope(base, incoming);
+      setPreview({ added: result.added, skippedIdentical: result.skippedIdentical, conflicts: result.conflicts, merged: result.merged });
+      setNotice("Folder backup read. Review the dry-run below — nothing is written until you apply it.");
+    } catch (e) { setError(e instanceof Error ? e.message : "No readable backup in that folder"); }
   }
 
   return (
@@ -115,6 +172,22 @@ export default function DataPortability() {
           <button onClick={() => setPreview(null)} className="mt-3 ml-3 text-sm text-[#4d6b52] underline">Discard preview</button>
         </div>
       )}
+
+      <div className="mt-6 rounded-lg border border-[#159447]/30 bg-white/70 p-4">
+        <h3 className="font-bold">Back up to a folder you control</h3>
+        <p className="mt-1 text-xs text-[#4d6b52]">
+          Point this at a folder synced by Google Drive, Dropbox or OneDrive desktop — or any local folder. Green Thumb writes one predictable file and a dated archive. No account, no OAuth, no automatic upload.
+        </p>
+        {folderSupported === false && (
+          <p className="mt-2 text-xs text-[#a35b12]">Folder access is not available in this browser. Export/Import still works everywhere — point the downloaded file at your synced Drive folder manually.</p>
+        )}
+        <div className="mt-3 flex flex-wrap gap-3 text-sm">
+          <button onClick={connectFolder} disabled={folderSupported !== true} className="rounded-lg border-2 border-[#159447]/60 px-4 py-2 font-bold text-[#0e7a3d] disabled:opacity-40">Connect folder</button>
+          <button onClick={backupToFolder} disabled={!current || !folderName} className="rounded-lg bg-[#159447] px-4 py-2 font-bold text-white disabled:opacity-40">Back up now</button>
+          <button onClick={restoreFromFolder} disabled={!current || !folderName} className="rounded-lg border-2 border-[#d98324]/60 px-4 py-2 font-bold text-[#a35b12] disabled:opacity-40">Restore from folder</button>
+        </div>
+        {folderName && <p className="mt-2 text-xs text-[#4d6b52]">Connected: <strong>{folderName}</strong></p>}
+      </div>
 
       <p className="mt-4 text-xs text-[#4d6b52]/90">Everything stays in this browser unless you export the file yourself. No account, no cloud, no automatic sync. Unknown schema versions are refused rather than guessed.</p>
     </div>
