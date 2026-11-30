@@ -6,6 +6,7 @@ import {
   totalRecords, type Envelope,
 } from "@/lib/garden-data";
 import { archiveFilename, backupFilename, canUseFolderSync } from "@/lib/folder-sync";
+import DriveBackup from "@/components/DriveBackup";
 
 type DirHandle = {
   name: string;
@@ -188,6 +189,13 @@ export default function DataPortability() {
         </div>
         {folderName && <p className="mt-2 text-xs text-[#4d6b52]">Connected: <strong>{folderName}</strong></p>}
       </div>
+
+      <DriveBackup
+        current={current}
+        onNotice={(s) => { setNotice(s); setError(""); }}
+        onError={(s) => setError(s)}
+        onPreview={(p) => { setPreview(p); }}
+      />
 
       <p className="mt-4 text-xs text-[#4d6b52]/90">Everything stays in this browser unless you export the file yourself. No account, no cloud, no automatic sync. Unknown schema versions are refused rather than guessed.</p>
     </div>
