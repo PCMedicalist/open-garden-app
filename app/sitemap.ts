@@ -12,6 +12,7 @@ const routes: Array<[string, MetadataRoute.Sitemap[number]["changeFrequency"], n
   ["/moisture", "monthly", 0.7],
   ["/hardware/setup", "monthly", 0.5],
   ["/observations", "monthly", 0.6],
+  ["/data", "monthly", 0.6],
   ["/harvest", "monthly", 0.7],
   ["/costs", "monthly", 0.5],
   ["/seeds", "monthly", 0.6],

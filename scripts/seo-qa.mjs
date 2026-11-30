@@ -21,6 +21,7 @@ const checks = [
   { name: "Hardware setup checklist present", file: "lib/hardware-setup.ts", includes: ["SETUP_STEPS", "progress", "SETUP_KEY"] },
   { name: "Observation log is non-diagnostic", file: "lib/observations.ts", includes: ["Not a diagnosis", "validateObservation", "OBS_KEY"] },
   { name: "Cost tracker is local and currency-neutral", file: "lib/costs.ts", includes: ["costPerHarvest", "no financial data leaves", "COST_KEY"] },
+  { name: "Unified data envelope wired", file: "lib/garden-data.ts", includes: ["SCHEMA", "mergeEnvelope", "migrateLegacy"] },
 ];
 
 let failures = 0;
