@@ -101,7 +101,7 @@ export default function Home() {
             { href: "/harvest", t: "Harvest & seasons", d: "Weigh your picks and compare years from your own journal.", img: "/images/harvest-basket.png", alt: "Harvest basket with vegetables" },
             { href: "/seeds", t: "Seed inventory", d: "Track lots, sources and germination notes — no prices.", img: "/images/seed-inventory.png", alt: "Four seed lot cards" },
             { href: "/research", t: "Research", d: "All-50-state source picker and cited research notes.", img: "/images/season-comparison.png", alt: "Season comparison bar chart" },
-            { href: "/hardware", t: "Hardware", d: "Sensor classes mapped to the core data contracts.", img: "/images/soil-depths.png", alt: "Soil sensor depth illustration" },
+            { href: "/hardware/setup", t: "Hardware setup", d: "An interactive, grounded sensor calibration checklist.", img: "/images/soil-depths.png", alt: "Soil sensor depth illustration" },
           ].map((x) => (
             <Link key={x.href} href={x.href} className="card block overflow-hidden transition-transform hover:-translate-y-1 focus:outline-none focus-visible:ring-4 focus-visible:ring-[#159447]/50" style={{ textDecoration: "none" }}>
               <Image src={x.img} alt={x.alt} width={1000} height={560} className="h-36 w-full object-cover object-left" />

@@ -20,6 +20,7 @@ export default function HardwarePage() {
       <div className="mb-6 flex flex-wrap gap-3 text-sm">
         <a href="/hardware/inventory" className="font-semibold text-[#0e7a3d] underline">Precision-ag inventory + pilot BOM →</a>
         <a href="/hardware/resources" className="font-semibold text-[#0e7a3d] underline">Verified hardware resources →</a>
+        <a href="/hardware/setup" className="font-semibold text-[#0e7a3d] underline">Interactive setup checklist →</a>
         <a href="/hardware/deployment" className="font-semibold text-[#0e7a3d] underline">Deployment sequence →</a>
       </div>
       <p className="label">🔌 Hardware · data-shape compatibility</p>

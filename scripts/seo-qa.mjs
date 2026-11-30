@@ -18,6 +18,7 @@ const checks = [
   { name: "Interactive hero wired", file: "app/page.tsx", includes: ["HeroShowcase"] },
   { name: "Water ledger helper present", file: "lib/water-ledger.ts", includes: ["weeklyWaterTotals", "plannedLitres", "actualLitres"] },
   { name: "Season chart is data-driven", file: "components/SeasonChart.tsx", includes: ["aria-label", "YearYield"] },
+  { name: "Hardware setup checklist present", file: "lib/hardware-setup.ts", includes: ["SETUP_STEPS", "progress", "SETUP_KEY"] },
 ];
 
 let failures = 0;
